@@ -6,7 +6,6 @@ import { formatPrice } from '@/utils/format'
 defineProps({
   count: { type: Number, required: true },
   total: { type: Number, required: true },
-  productCount: { type: Number, default: 0 },
 })
 
 const emit = defineEmits(['open-cart'])
@@ -25,10 +24,6 @@ defineExpose({ cartButton })
         </svg>
         <span class="brand__name">EMALTED<span>ENERGY</span></span>
       </a>
-
-      <nav class="header__nav label" aria-label="Розділи">
-        <a href="#catalog">Каталог <span class="num">{{ productCount }}</span></a>
-      </nav>
 
       <button
         ref="cartButton"
@@ -66,6 +61,7 @@ defineExpose({ cartButton })
 .header__inner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 32px;
   max-width: 1440px;
   height: var(--header-h);
@@ -104,30 +100,6 @@ defineExpose({ cartButton })
   color: var(--text-muted);
 }
 
-.header__nav {
-  flex: 1;
-  padding-left: 32px;
-  border-left: 1px solid var(--line);
-  height: 24px;
-  display: flex;
-  align-items: center;
-}
-
-.header__nav a {
-  color: var(--text-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.header__nav a:hover {
-  color: var(--text);
-}
-
-.header__nav .num {
-  margin-left: 6px;
-  color: var(--signal);
-}
-
 .cart {
   display: flex;
   align-items: stretch;
@@ -159,7 +131,7 @@ defineExpose({ cartButton })
   display: grid;
   place-items: center;
   min-width: 56px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 17px;
   font-weight: 500;
   color: var(--text-dim);
@@ -194,16 +166,6 @@ defineExpose({ cartButton })
 .tick-leave-to {
   transform: translateY(-100%);
   opacity: 0;
-}
-
-@media (max-width: 720px) {
-  .header__nav {
-    display: none;
-  }
-
-  .header__inner {
-    justify-content: space-between;
-  }
 }
 
 @media (max-width: 420px) {

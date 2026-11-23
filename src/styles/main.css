@@ -23,7 +23,6 @@
 
   --font-sans: 'Onest Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Unbounded Variable', 'Onest Variable', system-ui, sans-serif;
-  --font-mono: 'Geist Mono Variable', ui-monospace, Consolas, monospace;
 
   --page-pad: clamp(16px, 4vw, 56px);
   --header-h: 64px;
@@ -114,8 +113,7 @@ h2,
 }
 
 .mono {
-  font-family: var(--font-mono);
-  font-feature-settings: 'zero' 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .num {
@@ -123,8 +121,7 @@ h2,
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-dim);
 }
 

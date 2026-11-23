@@ -7,6 +7,7 @@ import ActiveFilters from './components/ActiveFilters.vue'
 import EmptyState from './components/EmptyState.vue'
 import FacetChips from './components/FacetChips.vue'
 import HeroSection from './components/HeroSection.vue'
+import IntroSplash from './components/IntroSplash.vue'
 import PriceRange from './components/PriceRange.vue'
 import ProductCard from './components/ProductCard.vue'
 import ProductSheet from './components/ProductSheet.vue'
@@ -17,6 +18,7 @@ import { ALL, useCatalogFilters } from './composables/useCatalogFilters'
 import { MAX_QTY, useCart } from './composables/useCart'
 import { flyToCart } from './composables/useFlyToCart'
 import { useScrollLock } from './composables/useScrollLock'
+import { useStableHeight } from './composables/useStableHeight'
 import { formatPrice, pluralize } from './utils/format'
 
 const { products, categories, tags: tagList, status, load } = useCatalog()
@@ -35,6 +37,11 @@ const sortModel = computed({
 const cart = useCart(products)
 
 const header = useTemplateRef('header')
+const catalogMain = useTemplateRef('catalogMain')
+const introDone = ref(false)
+const heroReady = ref(false)
+
+useStableHeight(catalogMain, visibleProducts)
 
 const categoryLabels = computed(() =>
   Object.fromEntries(categories.value.map((c) => [c.id, c.label])),
@@ -52,8 +59,6 @@ const categoryOptions = computed(() => [
 const tagOptions = computed(() =>
   tagList.value.map((t) => ({ value: t.id, label: t.label, count: countByTag.value[t.id] ?? 0 })),
 )
-
-const suggestions = ['датчик до 5000', 'modbus дешеві', 'привод безпека', 'панель ip65']
 
 const sortOptions = [
   { value: 'default', label: 'Типово' },
@@ -134,7 +139,7 @@ function checkout(customer) {
   cart.clear()
 }
 
-useScrollLock(computed(() => cartOpen.value || Boolean(selectedId.value)))
+useScrollLock(computed(() => !introDone.value || cartOpen.value || Boolean(selectedId.value)))
 
 function freezeLeaving(el) {
   el.style.width = `${el.offsetWidth}px`
@@ -145,39 +150,31 @@ function freezeLeaving(el) {
 </script>
 
 <template>
+  <IntroSplash
+    v-if="!introDone"
+    :ready="status === 'ready' || status === 'error'"
+    @leaving="heroReady = true"
+    @done="introDone = true"
+  />
+
   <AuraBackground />
 
   <AppHeader
     ref="header"
     :count="cart.count.value"
     :total="cart.total.value"
-    :product-count="products.length"
     @open-cart="openCart"
   />
 
   <main>
-    <HeroSection :product-count="products.length" :category-count="categories.length" />
+    <HeroSection :ready="heroReady" />
 
     <section id="catalog" class="catalog" aria-labelledby="catalog-title">
       <aside class="catalog__rail">
         <div class="rail">
-          <h2 id="catalog-title" class="rail__title">Каталог <span>02</span></h2>
+          <h2 id="catalog-title" class="rail__title">Каталог</h2>
           <div class="rail__search">
             <SearchField v-model="query" />
-            <Transition name="fade">
-              <div v-if="!query" class="hints">
-                <span class="label">Спробуйте:</span>
-                <button
-                  v-for="example in suggestions"
-                  :key="example"
-                  type="button"
-                  class="hints__item mono"
-                  @click="query = example"
-                >
-                  {{ example }}
-                </button>
-              </div>
-            </Transition>
           </div>
 
           <div class="rail__group">
@@ -191,8 +188,8 @@ function freezeLeaving(el) {
           </div>
 
           <div class="rail__group">
-            <p class="rail__heading label">Можливості</p>
-            <FacetChips v-model="tags" :options="tagOptions" label="Можливості обладнання" />
+            <p class="rail__heading label">Характеристики</p>
+            <FacetChips v-model="tags" :options="tagOptions" label="Характеристики" />
           </div>
 
           <div v-if="priceBounds" class="rail__group">
@@ -212,7 +209,7 @@ function freezeLeaving(el) {
         </div>
       </aside>
 
-      <div class="catalog__main">
+      <div ref="catalogMain" class="catalog__main">
         <div class="catalog__bar">
           <p class="catalog__count num" aria-live="polite">
             {{ visibleProducts.length }}
@@ -332,13 +329,6 @@ function freezeLeaving(el) {
   font-size: 22px;
 }
 
-.rail__title span {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 400;
-  color: var(--signal);
-}
-
 .rail__search {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -348,29 +338,6 @@ function freezeLeaving(el) {
 .rail__group {
   display: grid;
   gap: 10px;
-}
-
-.hints {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 12px;
-  font-size: 12px;
-}
-
-.hints__item {
-  color: var(--text-muted);
-  text-decoration: underline dashed;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
-  transition:
-    color 0.2s,
-    text-decoration-color 0.2s;
-}
-
-.hints__item:hover {
-  color: var(--signal);
-  text-decoration-color: var(--signal);
 }
 
 .catalog__main {

@@ -18,13 +18,13 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
 <template>
   <label class="search">
     <AppIcon name="search" class="search__icon" />
-    <span class="visually-hidden">Пошук за назвою</span>
+    <span class="visually-hidden">Пошук</span>
     <input
       ref="input"
       v-model="model"
       class="search__input"
       type="search"
-      placeholder="Пошук за назвою"
+      placeholder="Напр.: датчик до 5000"
       autocomplete="off"
       spellcheck="false"
       @keydown.esc="model = ''"

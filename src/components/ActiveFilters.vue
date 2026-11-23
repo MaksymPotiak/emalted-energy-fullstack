@@ -58,7 +58,7 @@ const emit = defineEmits(['remove', 'clear'])
   display: grid;
   place-items: center;
   padding: 0 7px;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 10px;
   color: var(--bg);
   background: var(--signal);

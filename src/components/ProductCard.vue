@@ -7,7 +7,6 @@ import { highlightParts } from '@/utils/highlight'
 const props = defineProps({
   product: { type: Object, required: true },
   categoryLabel: { type: String, required: true },
-  index: { type: Number, required: true },
   qty: { type: Number, default: 0 },
   highlight: { type: Array, default: () => [] },
 })
@@ -18,7 +17,6 @@ const card = ref(null)
 const media = ref(null)
 
 const titleParts = computed(() => highlightParts(props.product.name, props.highlight))
-const position = computed(() => String(props.index + 1).padStart(2, '0'))
 
 const open = () => emit('open', props.product.id, card.value.getBoundingClientRect())
 const add = () => emit('add', props.product.id, media.value.getBoundingClientRect())
@@ -26,11 +24,6 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
 
 <template>
   <article ref="card" class="card">
-    <header class="card__head label">
-      <span class="num">{{ position }}</span>
-      <span>{{ product.sku }}</span>
-    </header>
-
     <button class="card__open" type="button" :aria-label="`${product.name}: докладніше`" @click="open">
       <span ref="media" class="card__media">
         <img :src="assetUrl(product.image)" :alt="product.name" width="400" height="300" loading="lazy" />
@@ -38,7 +31,10 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
     </button>
 
     <div class="card__body">
-      <p class="card__category">{{ categoryLabel }}</p>
+      <p class="card__meta label">
+        <span>{{ categoryLabel }}</span>
+        <span>{{ product.sku }}</span>
+      </p>
       <h3 class="card__title">
         <template v-for="(part, i) in titleParts" :key="i">
           <mark v-if="part.hit">{{ part.text }}</mark>
@@ -104,19 +100,9 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
   transform: scaleX(1);
 }
 
-.card__head {
-  display: flex;
-  justify-content: space-between;
-  padding: 14px 18px 0;
-}
-
-.card__head .num {
-  color: var(--text-muted);
-}
-
 .card__open {
   display: block;
-  padding: 6px 18px 0;
+  padding: 18px 18px 0;
 }
 
 .card__media {
@@ -141,9 +127,10 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
   padding: 4px 18px 0;
 }
 
-.card__category {
-  font-size: 13px;
-  color: var(--text-dim);
+.card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .card__title {
