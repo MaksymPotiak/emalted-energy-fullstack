@@ -65,7 +65,7 @@ describe('useCart', () => {
     cart.add('b')
 
     expect(cart.applyPromo('nope')).toBe('invalid')
-    expect(cart.applyPromo(' stator10 ')).toBe('applied')
+    expect(cart.applyPromo(' emalted10 ')).toBe('applied')
     expect(cart.discount.value).toBe(250)
     expect(cart.total.value).toBe(2250)
 

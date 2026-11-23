@@ -107,7 +107,7 @@ function checkout(customer) {
   const stamp = new Date().toISOString().slice(2, 10).replaceAll('-', '')
   const suffix = String(Math.floor(Math.random() * 9000) + 1000)
   order.value = {
-    number: `ST-${stamp}-${suffix}`,
+    number: `EE-${stamp}-${suffix}`,
     phone: customer.phone,
     lines: cart.lines.value,
     total: cart.total.value,
@@ -207,8 +207,8 @@ function freezeLeaving(el) {
   </main>
 
   <footer class="footer">
-    <p>STATOR — навчальний проєкт, КП № 2. Vue 3, Vite.</p>
-    <p class="mono">Демо-промокоди: STATOR10, START500</p>
+    <p>EMALTED ENERGY — навчальний проєкт, КП № 2. Vue 3, Vite.</p>
+    <p class="mono">Демо-промокоди: EMALTED10, START500</p>
   </footer>
 
   <ProductSheet

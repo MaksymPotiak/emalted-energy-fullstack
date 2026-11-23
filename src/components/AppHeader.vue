@@ -17,10 +17,10 @@ defineExpose({ cartButton })
 <template>
   <header class="header">
     <div class="header__bar glass">
-      <a class="brand" href="#top" aria-label="STATOR — на початок сторінки">
+      <a class="brand" href="#top" aria-label="EMALTED ENERGY — на початок сторінки">
         <span class="brand__mark" aria-hidden="true" />
-        <span class="brand__name">STATOR</span>
-        <span class="brand__tag">АСУТП · Енергетика</span>
+        <span class="brand__name">EMALTED<span class="brand__sub">ENERGY</span></span>
+        <span class="brand__tag">Компоненти АСУТП</span>
       </a>
 
       <button
@@ -85,9 +85,20 @@ defineExpose({ cartButton })
 }
 
 .brand__name {
+  display: flex;
+  gap: 0.45em;
   font-weight: 700;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   font-size: 15px;
+  white-space: nowrap;
+}
+
+.brand__sub {
+  font-weight: 400;
+  background: var(--grad-accent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .brand__tag {
@@ -189,6 +200,29 @@ defineExpose({ cartButton })
 
   .cart-btn__total {
     font-size: 13px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header__bar {
+    padding-left: 14px;
+  }
+
+  .brand {
+    gap: 10px;
+  }
+
+  .brand__name {
+    font-size: 14px;
+    letter-spacing: 0.08em;
+  }
+
+  .cart-btn {
+    padding-left: 4px;
+  }
+
+  .cart-btn__total {
+    display: none;
   }
 }
 </style>

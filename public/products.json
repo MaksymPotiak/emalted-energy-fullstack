@@ -11,7 +11,7 @@
   "products": [
     {
       "id": "c210",
-      "sku": "ST-C210",
+      "sku": "EE-C210",
       "name": "Контролер C-210",
       "category": "plc",
       "price": 18900,
@@ -26,7 +26,7 @@
     },
     {
       "id": "c540",
-      "sku": "ST-C540",
+      "sku": "EE-C540",
       "name": "Контролер C-540",
       "category": "plc",
       "price": 46500,
@@ -41,7 +41,7 @@
     },
     {
       "id": "m16",
-      "sku": "ST-M16DI",
+      "sku": "EE-M16DI",
       "name": "Модуль вводу M-16",
       "category": "plc",
       "price": 6400,
@@ -56,7 +56,7 @@
     },
     {
       "id": "t7",
-      "sku": "ST-T7",
+      "sku": "EE-T7",
       "name": "Панель оператора T7",
       "category": "hmi",
       "price": 21800,
@@ -71,7 +71,7 @@
     },
     {
       "id": "t12",
-      "sku": "ST-T12",
+      "sku": "EE-T12",
       "name": "Панель оператора T12",
       "category": "hmi",
       "price": 38900,
@@ -86,7 +86,7 @@
     },
     {
       "id": "d22",
-      "sku": "ST-D2.2",
+      "sku": "EE-D2.2",
       "name": "Перетворювач частоти D-2.2",
       "category": "drive",
       "price": 16800,
@@ -101,7 +101,7 @@
     },
     {
       "id": "d75",
-      "sku": "ST-D7.5",
+      "sku": "EE-D7.5",
       "name": "Перетворювач частоти D-7.5",
       "category": "drive",
       "price": 34200,
@@ -116,7 +116,7 @@
     },
     {
       "id": "p40",
-      "sku": "ST-P40",
+      "sku": "EE-P40",
       "name": "Датчик тиску P-40",
       "category": "sensor",
       "price": 3950,
@@ -131,7 +131,7 @@
     },
     {
       "id": "pt100",
-      "sku": "ST-PT100",
+      "sku": "EE-PT100",
       "name": "Термоперетворювач Pt100",
       "category": "sensor",
       "price": 1280,
@@ -146,7 +146,7 @@
     },
     {
       "id": "ps24",
-      "sku": "ST-PS24-10",
+      "sku": "EE-PS24-10",
       "name": "Блок живлення 24 В / 10 А",
       "category": "power",
       "price": 3450,
@@ -161,7 +161,7 @@
     },
     {
       "id": "b3p16",
-      "sku": "ST-B3C16",
+      "sku": "EE-B3C16",
       "name": "Автоматичний вимикач 3P C16",
       "category": "power",
       "price": 890,
@@ -176,7 +176,7 @@
     },
     {
       "id": "a3",
-      "sku": "ST-A3",
+      "sku": "EE-A3",
       "name": "Аналізатор мережі A3",
       "category": "energy",
       "price": 11400,
@@ -191,7 +191,7 @@
     },
     {
       "id": "e1",
-      "sku": "ST-E1",
+      "sku": "EE-E1",
       "name": "Лічильник енергії E1",
       "category": "energy",
       "price": 4200,
@@ -206,7 +206,7 @@
     },
     {
       "id": "n8",
-      "sku": "ST-N8G",
+      "sku": "EE-N8G",
       "name": "Промисловий комутатор N8",
       "category": "network",
       "price": 9700,

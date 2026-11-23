@@ -1,10 +1,10 @@
 import { computed, ref, watch } from 'vue'
 
-export const STORAGE_KEY = 'stator.cart'
+export const STORAGE_KEY = 'emalted.cart'
 export const MAX_QTY = 99
 
 export const PROMO_CODES = {
-  STATOR10: { kind: 'percent', value: 10 },
+  EMALTED10: { kind: 'percent', value: 10 },
   START500: { kind: 'fixed', value: 500, minSubtotal: 5000 },
 }
 
