@@ -78,14 +78,17 @@ const chips = [
 
 .hero__title {
   margin-top: 18px;
-  font-size: clamp(36px, 6vw, 76px);
-  line-height: 1.02;
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font-size: clamp(30px, 4.6vw, 58px);
+  line-height: 1.12;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 .hero__accent {
+  display: inline-block;
+  padding: 0.18em 0.08em 0.12em;
+  margin: -0.18em -0.08em -0.12em;
   background: var(--grad-aura);
   background-size: 200% 100%;
   -webkit-background-clip: text;

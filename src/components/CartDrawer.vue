@@ -236,7 +236,7 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
                   <path d="M19 33l9 9 17-19" />
                 </svg>
                 <p class="eyebrow">Замовлення {{ order.number }}</p>
-                <p class="done__title">Прийнято</p>
+                <p class="done__title display">Прийнято</p>
                 <p class="done__text">
                   Менеджер зв'яжеться з вами за номером {{ order.phone }} для підтвердження.
                 </p>
@@ -293,8 +293,8 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 
 .drawer__title {
   margin-top: 6px;
-  font-size: 28px;
-  font-weight: 650;
+  font-size: 24px;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -469,8 +469,8 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 
 .done__title {
   margin-top: 10px;
-  font-size: 34px;
-  font-weight: 650;
+  font-size: 28px;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 

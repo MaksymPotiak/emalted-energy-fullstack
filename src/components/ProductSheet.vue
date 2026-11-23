@@ -241,10 +241,10 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 
 .sheet__title {
   margin-top: 14px;
-  font-size: clamp(26px, 3.4vw, 36px);
-  line-height: 1.1;
-  font-weight: 650;
-  letter-spacing: -0.025em;
+  font-size: clamp(22px, 2.8vw, 30px);
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
 
 .sheet__desc {
