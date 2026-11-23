@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3350"/>
+    <stop offset="1" stop-color="#121729"/>
+  </linearGradient>
+  <linearGradient id="bodyLight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9edf6"/>
+    <stop offset="1" stop-color="#b9c1d6"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+    <stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2ce5c8"/>
+    <stop offset=".5" stop-color="#31b6ff"/>
+    <stop offset="1" stop-color="#8b5cff"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1633"/>
+    <stop offset="1" stop-color="#101a3d"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b94ad"/>
+    <stop offset=".45" stop-color="#e3e8f3"/>
+    <stop offset="1" stop-color="#7a839b"/>
+  </linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs><ellipse cx="200" cy="246" rx="140" ry="14" fill="url(#shadow)"/><rect x="85" y="74" width="230" height="150" rx="12" fill="url(#body)"/><rect x="85.5" y="74.5" width="229" height="149" rx="12" stroke="url(#edge)"/><text x="105" y="100" fill="#eaf0ff" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".08em" text-anchor="start">N8G</text><rect x="105" y="106" width="46" height="3" rx="1.5" fill="url(#accent)"/><rect x="105" y="120" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="112" y="134" width="12" height="5" fill="#1b2442"/><circle cx="110" cy="115" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="126" cy="115" r="1.8" fill="#ffb547" filter="url(#glow)"/><rect x="139" y="120" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="146" y="134" width="12" height="5" fill="#1b2442"/><circle cx="144" cy="115" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="160" cy="115" r="1.8" fill="#3a4466" filter="url(#glow)"/><rect x="173" y="120" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="180" y="134" width="12" height="5" fill="#1b2442"/><circle cx="178" cy="115" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="194" cy="115" r="1.8" fill="#3a4466" filter="url(#glow)"/><rect x="207" y="120" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="214" y="134" width="12" height="5" fill="#1b2442"/><circle cx="212" cy="115" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="228" cy="115" r="1.8" fill="#ffb547" filter="url(#glow)"/><rect x="105" y="160" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="112" y="174" width="12" height="5" fill="#1b2442"/><circle cx="110" cy="155" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="126" cy="155" r="1.8" fill="#3a4466" filter="url(#glow)"/><rect x="139" y="160" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="146" y="174" width="12" height="5" fill="#1b2442"/><circle cx="144" cy="155" r="1.8" fill="#3a4466" filter="url(#glow)"/><circle cx="160" cy="155" r="1.8" fill="#3a4466" filter="url(#glow)"/><rect x="173" y="160" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="180" y="174" width="12" height="5" fill="#1b2442"/><circle cx="178" cy="155" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="194" cy="155" r="1.8" fill="#ffb547" filter="url(#glow)"/><rect x="207" y="160" width="26" height="22" rx="3" fill="#070b18" stroke="#26304f"/><rect x="214" y="174" width="12" height="5" fill="#1b2442"/><circle cx="212" cy="155" r="1.8" fill="#2ce5c8" filter="url(#glow)"/><circle cx="228" cy="155" r="1.8" fill="#3a4466" filter="url(#glow)"/><circle cx="281" cy="124" r="2.2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="281" cy="134" r="2.2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="281" cy="144" r="2.2" fill="#31b6ff" filter="url(#glow)"/><circle cx="281" cy="154" r="2.2" fill="#3a4466" filter="url(#glow)"/><text x="269" y="127" fill="#6f7ea8" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="600" letter-spacing=".08em" text-anchor="end">PWR1</text><text x="269" y="137" fill="#6f7ea8" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="600" letter-spacing=".08em" text-anchor="end">PWR2</text><text x="269" y="147" fill="#6f7ea8" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="600" letter-spacing=".08em" text-anchor="end">RING</text><text x="269" y="157" fill="#6f7ea8" font-family="JetBrains Mono, Consolas, monospace" font-size="7" font-weight="600" letter-spacing=".08em" text-anchor="end">ALM</text></svg>

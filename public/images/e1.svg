@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3350"/>
+    <stop offset="1" stop-color="#121729"/>
+  </linearGradient>
+  <linearGradient id="bodyLight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9edf6"/>
+    <stop offset="1" stop-color="#b9c1d6"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+    <stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2ce5c8"/>
+    <stop offset=".5" stop-color="#31b6ff"/>
+    <stop offset="1" stop-color="#8b5cff"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1633"/>
+    <stop offset="1" stop-color="#101a3d"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b94ad"/>
+    <stop offset=".45" stop-color="#e3e8f3"/>
+    <stop offset="1" stop-color="#7a839b"/>
+  </linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs><ellipse cx="200" cy="256" rx="110" ry="14" fill="url(#shadow)"/><rect x="120" y="56" width="160" height="180" rx="12" fill="url(#body)"/><rect x="120.5" y="56.5" width="159" height="179" rx="12" stroke="url(#edge)"/><rect x="138" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="143" cy="74" r="2.6" fill="url(#metal)"/><rect x="152" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="157" cy="74" r="2.6" fill="url(#metal)"/><rect x="166" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="171" cy="74" r="2.6" fill="url(#metal)"/><rect x="180" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="185" cy="74" r="2.6" fill="url(#metal)"/><rect x="194" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="199" cy="74" r="2.6" fill="url(#metal)"/><rect x="208" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="213" cy="74" r="2.6" fill="url(#metal)"/><rect x="222" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="227" cy="74" r="2.6" fill="url(#metal)"/><rect x="236" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="241" cy="74" r="2.6" fill="url(#metal)"/><rect x="250" y="68" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="255" cy="74" r="2.6" fill="url(#metal)"/><rect x="138" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="143" cy="218" r="2.6" fill="url(#metal)"/><rect x="152" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="157" cy="218" r="2.6" fill="url(#metal)"/><rect x="166" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="171" cy="218" r="2.6" fill="url(#metal)"/><rect x="180" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="185" cy="218" r="2.6" fill="url(#metal)"/><rect x="194" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="199" cy="218" r="2.6" fill="url(#metal)"/><rect x="208" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="213" cy="218" r="2.6" fill="url(#metal)"/><rect x="222" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="227" cy="218" r="2.6" fill="url(#metal)"/><rect x="236" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="241" cy="218" r="2.6" fill="url(#metal)"/><rect x="250" y="212" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="255" cy="218" r="2.6" fill="url(#metal)"/><rect x="140" y="98" width="120" height="40" rx="6" fill="#9fe8d9"/><text x="250" y="126" fill="#0b2a2a" font-family="JetBrains Mono, Consolas, monospace" font-size="18" font-weight="700" text-anchor="end">04812.6</text><text x="250" y="154" fill="#8c9ac2" font-family="JetBrains Mono, Consolas, monospace" font-size="9" font-weight="600" letter-spacing=".08em" text-anchor="end">kWh</text><text x="142" y="174" fill="#eaf0ff" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".08em" text-anchor="start">E1</text><rect x="142" y="182" width="44" height="3" rx="1.5" fill="url(#accent)"/><circle cx="250" cy="176" r="2.6" fill="#ff5c7a" filter="url(#glow)"/></svg>

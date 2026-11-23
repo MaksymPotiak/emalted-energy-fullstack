@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" fill="none">
+<defs>
+  <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3350"/>
+    <stop offset="1" stop-color="#121729"/>
+  </linearGradient>
+  <linearGradient id="bodyLight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e9edf6"/>
+    <stop offset="1" stop-color="#b9c1d6"/>
+  </linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".35"/>
+    <stop offset=".5" stop-color="#ffffff" stop-opacity=".04"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#2ce5c8"/>
+    <stop offset=".5" stop-color="#31b6ff"/>
+    <stop offset="1" stop-color="#8b5cff"/>
+  </linearGradient>
+  <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b1633"/>
+    <stop offset="1" stop-color="#101a3d"/>
+  </linearGradient>
+  <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#8b94ad"/>
+    <stop offset=".45" stop-color="#e3e8f3"/>
+    <stop offset="1" stop-color="#7a839b"/>
+  </linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/>
+    <stop offset="1" stop-color="#000" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+    <feGaussianBlur stdDeviation="2.2" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs><ellipse cx="200" cy="256" rx="80" ry="14" fill="url(#shadow)"/><rect x="152" y="50" width="96" height="196" rx="10" fill="url(#body)"/><rect x="152.5" y="50.5" width="95" height="195" rx="10" stroke="url(#edge)"/><rect x="165" y="62" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="170" cy="68" r="2.6" fill="url(#metal)"/><rect x="179" y="62" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="184" cy="68" r="2.6" fill="url(#metal)"/><rect x="193" y="62" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="198" cy="68" r="2.6" fill="url(#metal)"/><rect x="207" y="62" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="212" cy="68" r="2.6" fill="url(#metal)"/><rect x="221" y="62" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="226" cy="68" r="2.6" fill="url(#metal)"/><rect x="165" y="222" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="170" cy="228" r="2.6" fill="url(#metal)"/><rect x="179" y="222" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="184" cy="228" r="2.6" fill="url(#metal)"/><rect x="193" y="222" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="198" cy="228" r="2.6" fill="url(#metal)"/><rect x="207" y="222" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="212" cy="228" r="2.6" fill="url(#metal)"/><rect x="221" y="222" width="10" height="12" rx="2" fill="#0a0e1c"/><circle cx="226" cy="228" r="2.6" fill="url(#metal)"/><rect x="164" y="86" width="72" height="124" rx="6" fill="#0c1124"/><circle cx="182" cy="106" r="2" fill="#3a4466" filter="url(#glow)"/><circle cx="218" cy="106" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="182" cy="118" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="218" cy="118" r="2" fill="#3a4466" filter="url(#glow)"/><circle cx="182" cy="130" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="218" cy="130" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="182" cy="142" r="2" fill="#3a4466" filter="url(#glow)"/><circle cx="218" cy="142" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="182" cy="154" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="218" cy="154" r="2" fill="#3a4466" filter="url(#glow)"/><circle cx="182" cy="166" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="218" cy="166" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="182" cy="178" r="2" fill="#3a4466" filter="url(#glow)"/><circle cx="218" cy="178" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="182" cy="190" r="2" fill="#2ce5c8" filter="url(#glow)"/><circle cx="218" cy="190" r="2" fill="#3a4466" filter="url(#glow)"/><text x="200" y="210" fill="#eaf0ff" font-family="JetBrains Mono, Consolas, monospace" font-size="12" font-weight="600" letter-spacing=".08em" text-anchor="middle">M-16</text><rect x="180" y="200" width="40" height="3" rx="1.5" fill="url(#accent)"/></svg>
