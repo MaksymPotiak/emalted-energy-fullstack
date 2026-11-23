@@ -3,8 +3,11 @@ import { computed, onBeforeUnmount, onMounted, ref, useTemplateRef } from 'vue'
 import AppHeader from './components/AppHeader.vue'
 import AuraBackground from './components/AuraBackground.vue'
 import CartDrawer from './components/CartDrawer.vue'
+import ActiveFilters from './components/ActiveFilters.vue'
 import EmptyState from './components/EmptyState.vue'
+import FacetChips from './components/FacetChips.vue'
 import HeroSection from './components/HeroSection.vue'
+import PriceRange from './components/PriceRange.vue'
 import ProductCard from './components/ProductCard.vue'
 import ProductSheet from './components/ProductSheet.vue'
 import SearchField from './components/SearchField.vue'
@@ -16,9 +19,19 @@ import { flyToCart } from './composables/useFlyToCart'
 import { useScrollLock } from './composables/useScrollLock'
 import { formatPrice, pluralize } from './utils/format'
 
-const { products, categories, status, load } = useCatalog()
-const { query, category, sort, visibleProducts, countByCategory, isFiltered, reset } =
-  useCatalogFilters(products)
+const { products, categories, tags: tagList, status, load } = useCatalog()
+const filters = useCatalogFilters(products, { categories, tags: tagList })
+const { query, category, sort, tags, price, parsed, effectiveSort, visibleProducts } = filters
+const { countByCategory, countByTag, priceBounds, priceSample, tokens, reset } = filters
+
+const sortModel = computed({
+  get: () => effectiveSort.value,
+  set: (value) => {
+    const fromQuery = tokens.value.find((t) => t.chip?.type === 'sort')
+    if (fromQuery) filters.removeToken(fromQuery)
+    sort.value = value
+  },
+})
 const cart = useCart(products)
 
 const header = useTemplateRef('header')
@@ -35,6 +48,12 @@ const categoryOptions = computed(() => [
     meta: countByCategory.value[c.id] ?? 0,
   })),
 ])
+
+const tagOptions = computed(() =>
+  tagList.value.map((t) => ({ value: t.id, label: t.label, count: countByTag.value[t.id] ?? 0 })),
+)
+
+const suggestions = ['датчик до 5000', 'modbus дешеві', 'привод безпека', 'панель ip65']
 
 const sortOptions = [
   { value: 'default', label: 'Типово' },
@@ -137,7 +156,23 @@ function freezeLeaving(el) {
       <aside class="catalog__rail">
         <div class="rail glass">
           <h2 id="catalog-title" class="rail__title">Каталог</h2>
-          <SearchField v-model="query" />
+          <div class="rail__search">
+            <SearchField v-model="query" />
+            <Transition name="fade">
+              <div v-if="!query" class="hints">
+                <span class="eyebrow">Спробуйте</span>
+                <button
+                  v-for="example in suggestions"
+                  :key="example"
+                  type="button"
+                  class="hints__item mono"
+                  @click="query = example"
+                >
+                  {{ example }}
+                </button>
+              </div>
+            </Transition>
+          </div>
 
           <div class="rail__group">
             <p class="eyebrow">Категорія</p>
@@ -150,8 +185,23 @@ function freezeLeaving(el) {
           </div>
 
           <div class="rail__group">
+            <p class="eyebrow">Можливості</p>
+            <FacetChips v-model="tags" :options="tagOptions" label="Можливості обладнання" />
+          </div>
+
+          <div v-if="priceBounds" class="rail__group">
+            <p class="eyebrow">Ціна</p>
+            <PriceRange v-model="price" :bounds="priceBounds" :sample="priceSample" />
+          </div>
+
+          <div class="rail__group">
             <p class="eyebrow">Сортування</p>
-            <SegmentedControl v-model="sort" :options="sortOptions" layout="fill" label="Сортування за ціною" />
+            <SegmentedControl
+              v-model="sortModel"
+              :options="sortOptions"
+              layout="fill"
+              label="Сортування за ціною"
+            />
           </div>
         </div>
       </aside>
@@ -159,14 +209,10 @@ function freezeLeaving(el) {
       <div class="catalog__main">
         <div class="catalog__bar">
           <p class="catalog__count" aria-live="polite">
-            <span class="mono">{{ visibleProducts.length }}</span>
+            <span class="num">{{ visibleProducts.length }}</span>
             {{ pluralize(visibleProducts.length, ['позиція', 'позиції', 'позицій']) }}
           </p>
-          <Transition name="fade">
-            <button v-if="isFiltered" class="catalog__reset" type="button" @click="reset">
-              Скинути фільтри
-            </button>
-          </Transition>
+          <ActiveFilters :tokens="tokens" @remove="filters.removeToken" @clear="reset" />
         </div>
 
         <div v-if="status === 'loading' || status === 'idle'" class="grid" aria-busy="true">
@@ -185,7 +231,7 @@ function freezeLeaving(el) {
         <EmptyState
           v-else-if="!visibleProducts.length"
           title="Нічого не знайдено"
-          :text="query.trim() ? `За запитом «${query.trim()}» немає позицій у цій категорії.` : 'У цій категорії немає позицій.'"
+          text="Змініть запит або приберіть частину фільтрів."
         >
           <button class="btn btn--ghost" type="button" @click="reset">Скинути фільтри</button>
         </EmptyState>
@@ -198,6 +244,7 @@ function freezeLeaving(el) {
             :product="product"
             :category-label="categoryLabels[product.category]"
             :qty="cart.qtyOf(product.id)"
+            :highlight="parsed.terms"
             @add="addToCart"
             @open="openProduct"
           />
@@ -205,11 +252,6 @@ function freezeLeaving(el) {
       </div>
     </section>
   </main>
-
-  <footer class="footer">
-    <p>EMALTED ENERGY — навчальний проєкт, КП № 2. Vue 3, Vite.</p>
-    <p class="mono">Демо-промокоди: EMALTED10, START500</p>
-  </footer>
 
   <ProductSheet
     :product="selectedProduct"
@@ -263,17 +305,22 @@ function freezeLeaving(el) {
 }
 
 .rail {
-  grid-template-columns: minmax(0, 1fr);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 24px;
+  max-height: calc(100dvh - var(--header-h) - 40px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
   padding: 22px;
   border-radius: var(--radius-l);
   box-shadow: var(--shadow-float);
 }
 
 .rail__title {
-  font-size: 26px;
-  font-weight: 650;
+  font-size: 22px;
+  font-weight: 500;
   letter-spacing: -0.02em;
 }
 
@@ -282,32 +329,59 @@ function freezeLeaving(el) {
   gap: 10px;
 }
 
+.rail__search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.hints .eyebrow {
+  margin-right: 4px;
+}
+
+.hints__item {
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  background: rgb(255 255 255 / 0.04);
+  border: 1px dashed var(--line-strong);
+  transition:
+    color 0.2s,
+    border-color 0.2s,
+    background-color 0.2s;
+}
+
+.hints__item:hover {
+  color: var(--text);
+  border-color: rgb(49 182 255 / 0.6);
+  background: rgb(49 182 255 / 0.08);
+}
+
 .catalog__bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
   min-height: 40px;
   margin-bottom: 16px;
 }
 
 .catalog__count {
+  flex: none;
   color: var(--text-muted);
 }
 
-.catalog__count .mono {
+.catalog__count .num {
   color: var(--text);
   font-weight: 600;
-}
-
-.catalog__reset {
-  padding: 8px 14px;
-  border-radius: 999px;
-  font-size: 14px;
-  color: var(--cyan);
-}
-
-.catalog__reset:hover {
-  background: rgb(49 182 255 / 0.1);
 }
 
 .grid {
@@ -357,19 +431,6 @@ function freezeLeaving(el) {
   animation: shimmer 1.4s linear infinite;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 28px var(--page-pad) 40px;
-  border-top: 1px solid var(--line);
-  font-size: 13px;
-  color: var(--text-dim);
-}
-
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.25s;
@@ -393,6 +454,11 @@ function freezeLeaving(el) {
 
   .catalog__rail {
     position: static;
+  }
+
+  .rail {
+    max-height: none;
+    overflow: visible;
   }
 }
 

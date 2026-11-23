@@ -1,13 +1,17 @@
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import AppIcon from './AppIcon.vue'
 import { assetUrl, formatPrice } from '@/utils/format'
+import { highlightParts } from '@/utils/highlight'
 
 const props = defineProps({
   product: { type: Object, required: true },
   categoryLabel: { type: String, required: true },
   qty: { type: Number, default: 0 },
+  highlight: { type: Array, default: () => [] },
 })
+
+const titleParts = computed(() => highlightParts(props.product.name, props.highlight))
 
 const emit = defineEmits(['add', 'open'])
 
@@ -37,7 +41,12 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
         <span class="eyebrow">{{ categoryLabel }}</span>
         <span class="card__sku mono">{{ product.sku }}</span>
       </p>
-      <h3 class="card__title">{{ product.name }}</h3>
+      <h3 class="card__title">
+        <template v-for="(part, i) in titleParts" :key="i">
+          <mark v-if="part.hit">{{ part.text }}</mark>
+          <template v-else>{{ part.text }}</template>
+        </template>
+      </h3>
       <ul class="card__specs">
         <li v-for="[, value] in product.specs.slice(0, 2)" :key="value" class="mono">{{ value }}</li>
       </ul>
@@ -163,6 +172,13 @@ const add = () => emit('add', props.product.id, media.value.getBoundingClientRec
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
+}
+
+.card__title mark {
+  color: inherit;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgb(44 229 200 / 0.28), rgb(49 182 255 / 0.28));
+  box-shadow: 0 0 0 2px rgb(44 229 200 / 0.12);
 }
 
 .card__specs {

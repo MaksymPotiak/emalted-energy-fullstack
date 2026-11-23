@@ -38,6 +38,35 @@ describe('useCatalogFilters', () => {
     expect(ids(products.value)).toEqual(['1', '2', '3'])
   })
 
+  it('combines smart query, tags and price range', () => {
+    const items = ref([
+      { id: 'a', name: 'Контролер A', category: 'plc', price: 9000, tags: ['modbus'], specs: [] },
+      { id: 'b', name: 'Контролер B', category: 'plc', price: 30000, tags: ['modbus', 'opcua'], specs: [] },
+      { id: 'c', name: 'Датчик C', category: 'sensor', price: 3000, tags: [], specs: [] },
+    ])
+    const f = useCatalogFilters(items)
+
+    f.query.value = 'контролер modbus до 20000'
+    expect(ids(f.visibleProducts.value)).toEqual(['a'])
+
+    f.query.value = ''
+    f.tags.value = ['opcua']
+    expect(ids(f.visibleProducts.value)).toEqual(['b'])
+    expect(f.countByTag.value).toEqual({ modbus: 1, opcua: 1 })
+
+    f.tags.value = []
+    f.price.value = [1000, 10000]
+    expect(ids(f.visibleProducts.value)).toEqual(['a', 'c'])
+  })
+
+  it('removes a single active token', () => {
+    const f = useCatalogFilters(products)
+    f.query.value = 'датчик до 5000'
+    const price = f.tokens.value.find((t) => t.chip?.type === 'price')
+    f.removeToken(price)
+    expect(f.query.value).toBe('датчик')
+  })
+
   it('resets query and category', () => {
     const f = useCatalogFilters(products)
     f.query.value = 'x'

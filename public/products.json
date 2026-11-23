@@ -1,4 +1,12 @@
 {
+  "tags": [
+    { "id": "modbus", "label": "Modbus" },
+    { "id": "opcua", "label": "OPC UA" },
+    { "id": "ethernet", "label": "Ethernet" },
+    { "id": "din", "label": "DIN-рейка" },
+    { "id": "ip", "label": "IP65+" },
+    { "id": "safety", "label": "Безпека" }
+  ],
   "categories": [
     { "id": "plc", "label": "Контролери" },
     { "id": "hmi", "label": "Панелі оператора" },
@@ -16,6 +24,7 @@
       "category": "plc",
       "price": 18900,
       "image": "images/c210.svg",
+      "tags": ["modbus", "ethernet", "din"],
       "description": "Компактний ПЛК для локальних систем: насосні станції, вентиляція, конвеєри.",
       "specs": [
         ["Входи / виходи", "14 DI / 10 DO"],
@@ -31,6 +40,7 @@
       "category": "plc",
       "price": 46500,
       "image": "images/c540.svg",
+      "tags": ["opcua", "modbus", "ethernet", "din"],
       "description": "Контролер середнього класу для розподілених систем з віддаленим вводом-виводом.",
       "specs": [
         ["Процесор", "1,2 ГГц, 2 ядра"],
@@ -46,6 +56,7 @@
       "category": "plc",
       "price": 6400,
       "image": "images/m16.svg",
+      "tags": ["din"],
       "description": "Модуль дискретних входів для контролерів серії C.",
       "specs": [
         ["Канали", "16 DI, 24 В DC"],
@@ -61,6 +72,7 @@
       "category": "hmi",
       "price": 21800,
       "image": "images/t7.svg",
+      "tags": ["ethernet", "ip"],
       "description": "Сенсорна панель для керування установкою біля обладнання.",
       "specs": [
         ["Екран", "7″, 800 × 480"],
@@ -76,6 +88,7 @@
       "category": "hmi",
       "price": 38900,
       "image": "images/t12.svg",
+      "tags": ["ethernet", "ip"],
       "description": "Панель для диспетчерських пультів з трендами й журналом аварій.",
       "specs": [
         ["Екран", "12″, 1280 × 800"],
@@ -91,6 +104,7 @@
       "category": "drive",
       "price": 16800,
       "image": "images/d22.svg",
+      "tags": ["modbus"],
       "description": "Частотний привод для насосів і вентиляторів малої потужності.",
       "specs": [
         ["Потужність", "2,2 кВт"],
@@ -106,6 +120,7 @@
       "category": "drive",
       "price": 34200,
       "image": "images/d75.svg",
+      "tags": ["modbus", "ethernet", "safety"],
       "description": "Привод для компресорів і конвеєрів з функцією безпечного зупинення.",
       "specs": [
         ["Потужність", "7,5 кВт"],
@@ -121,12 +136,14 @@
       "category": "sensor",
       "price": 3950,
       "image": "images/p40.svg",
+      "tags": ["ip"],
       "description": "Перетворювач тиску для води, повітря й неагресивних рідин.",
       "specs": [
         ["Діапазон", "0–40 бар"],
         ["Вихід", "4–20 мА"],
         ["Похибка", "0,25 %"],
-        ["Приєднання", "G1/2"]
+        ["Приєднання", "G1/2"],
+        ["Захист", "IP65"]
       ]
     },
     {
@@ -136,6 +153,7 @@
       "category": "sensor",
       "price": 1280,
       "image": "images/pt100.svg",
+      "tags": [],
       "description": "Термометр опору із захисною гільзою для трубопроводів і ємностей.",
       "specs": [
         ["Діапазон", "−50…+400 °C"],
@@ -151,6 +169,7 @@
       "category": "power",
       "price": 3450,
       "image": "images/ps24.svg",
+      "tags": ["din"],
       "description": "Імпульсне джерело живлення для шаф автоматики.",
       "specs": [
         ["Вихід", "24 В DC, 10 А"],
@@ -166,6 +185,7 @@
       "category": "power",
       "price": 890,
       "image": "images/b3p16.svg",
+      "tags": ["din"],
       "description": "Захист ліній живлення від перевантаження й короткого замикання.",
       "specs": [
         ["Номінальний струм", "16 А"],
@@ -181,6 +201,7 @@
       "category": "energy",
       "price": 11400,
       "image": "images/a3.svg",
+      "tags": ["modbus", "ethernet"],
       "description": "Вимірювання параметрів мережі й якості електроенергії на вводі.",
       "specs": [
         ["Клас точності", "0,5S"],
@@ -196,6 +217,7 @@
       "category": "energy",
       "price": 4200,
       "image": "images/e1.svg",
+      "tags": ["modbus", "din"],
       "description": "Трифазний лічильник для технічного обліку по лініях і споживачах.",
       "specs": [
         ["Мережа", "3 × 230/400 В"],
@@ -211,6 +233,7 @@
       "category": "network",
       "price": 9700,
       "image": "images/n8.svg",
+      "tags": ["ethernet", "din"],
       "description": "Керований комутатор для мережі нижнього рівня АСУТП.",
       "specs": [
         ["Порти", "8 × 1 Гбіт/с"],
