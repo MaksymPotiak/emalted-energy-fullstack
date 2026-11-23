@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { formatPrice } from '@/utils/format'
 
 const props = defineProps({
@@ -28,25 +28,50 @@ function fromStep(step) {
   return niceRound(Math.exp(logMin.value + (step / STEPS) * logSpan.value))
 }
 
-const range = computed(() => model.value ?? [props.bounds.min, props.bounds.max])
-const loStep = computed(() => toStep(range.value[0]))
-const hiStep = computed(() => toStep(range.value[1]))
-
-function update(lo, hi) {
-  const full = lo <= props.bounds.min && hi >= props.bounds.max
-  model.value = full ? null : [lo, hi]
+const committedSteps = () => {
+  const [lo, hi] = model.value ?? [props.bounds.min, props.bounds.max]
+  return [toStep(lo), toStep(hi)]
 }
+
+const steps = ref(committedSteps())
+const loStep = computed(() => steps.value[0])
+const hiStep = computed(() => steps.value[1])
+const range = computed(() => [fromStep(loStep.value), fromStep(hiStep.value)])
+
+let commitTimer
+
+function commit() {
+  clearTimeout(commitTimer)
+  const [lo, hi] = steps.value
+  const next = lo <= 0 && hi >= STEPS ? null : [fromStep(lo), fromStep(hi)]
+  if (JSON.stringify(next) !== JSON.stringify(model.value)) model.value = next
+}
+
+function scheduleCommit() {
+  clearTimeout(commitTimer)
+  commitTimer = setTimeout(commit, 160)
+}
+
+watch(model, () => {
+  const [lo, hi] = committedSteps()
+  const [curLo, curHi] = steps.value
+  if (fromStep(curLo) !== fromStep(lo) || fromStep(curHi) !== fromStep(hi)) steps.value = [lo, hi]
+})
+
+onBeforeUnmount(() => clearTimeout(commitTimer))
 
 function onLo(event) {
   const step = Math.min(Number(event.target.value), hiStep.value - 20)
   event.target.value = step
-  update(fromStep(step), range.value[1])
+  steps.value = [step, hiStep.value]
+  scheduleCommit()
 }
 
 function onHi(event) {
   const step = Math.max(Number(event.target.value), loStep.value + 20)
   event.target.value = step
-  update(range.value[0], fromStep(step))
+  steps.value = [loStep.value, step]
+  scheduleCommit()
 }
 
 const bins = computed(() => {
@@ -101,6 +126,7 @@ const fillStyle = computed(() => ({
         aria-label="Мінімальна ціна"
         :aria-valuetext="formatPrice(range[0])"
         @input="onLo"
+        @change="commit"
       />
       <input
         type="range"
@@ -110,6 +136,7 @@ const fillStyle = computed(() => ({
         aria-label="Максимальна ціна"
         :aria-valuetext="formatPrice(range[1])"
         @input="onHi"
+        @change="commit"
       />
     </div>
   </div>
