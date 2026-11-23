@@ -1,5 +1,6 @@
 {
-  "name": "kp2-asutp-catalog",
+  "name": "emalted-energy-catalog",
+  "description": "Каталог компонентів АСУТП з кошиком на Vue 3",
   "version": "0.0.0",
   "private": true,
   "type": "module",
