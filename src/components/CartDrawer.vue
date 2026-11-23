@@ -137,12 +137,12 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
         <div class="drawer__backdrop" @click="emit('close')" />
         <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
           <header class="drawer__head" data-stagger>
-            <div>
-              <p class="eyebrow" :style="{ visibility: view === 'done' ? 'hidden' : 'visible' }">
+            <h2 id="drawer-title" class="drawer__title">
+              {{ titles[view] }}
+              <span v-if="view !== 'done'" class="label num">
                 {{ count }} {{ pluralize(count, ['позиція', 'позиції', 'позицій']) }}
-              </p>
-              <h2 id="drawer-title" class="drawer__title">{{ titles[view] }}</h2>
-            </div>
+              </span>
+            </h2>
             <button ref="closeButton" class="icon-btn" type="button" aria-label="Закрити кошик" @click="emit('close')">
               <AppIcon name="close" :size="18" />
             </button>
@@ -153,6 +153,7 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
               <div v-if="view === 'cart'" key="cart" class="drawer__view">
                 <EmptyState
                   v-if="!lines.length"
+                  mark="0 шт."
                   title="Кошик порожній"
                   text="Додайте обладнання з каталогу."
                   data-stagger
@@ -232,10 +233,10 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 
               <div v-else key="done" class="drawer__view done">
                 <svg class="done__mark" viewBox="0 0 64 64" aria-hidden="true">
-                  <circle cx="32" cy="32" r="29" />
+                  <rect x="3" y="3" width="58" height="58" />
                   <path d="M19 33l9 9 17-19" />
                 </svg>
-                <p class="eyebrow">Замовлення {{ order.number }}</p>
+                <p class="label">Замовлення {{ order.number }}</p>
                 <p class="done__title display">Прийнято</p>
                 <p class="done__text">
                   Менеджер зв'яжеться з вами за номером {{ order.phone }} для підтвердження.
@@ -260,42 +261,56 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 .drawer__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(3 5 18 / 0.55);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgb(0 0 20 / 0.6);
 }
 
 .drawer__panel {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  bottom: 10px;
+  top: 0;
+  right: 0;
+  bottom: 0;
   display: flex;
   flex-direction: column;
-  width: min(460px, calc(100% - 20px));
-  border-radius: 28px;
-  background:
-    radial-gradient(120% 50% at 100% 0%, rgb(139 92 255 / 0.18), transparent 60%),
-    radial-gradient(100% 40% at 0% 100%, rgb(44 229 200 / 0.1), transparent 60%),
-    var(--ink-900);
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 40px 120px -20px rgb(0 0 0 / 0.8);
+  width: min(480px, 100%);
+  background: var(--bg);
+  border-left: 1px solid var(--line-strong);
   overflow: hidden;
 }
 
+.drawer__panel::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -40%;
+  width: 90%;
+  aspect-ratio: 1;
+  background: radial-gradient(closest-side, rgb(0 193 182 / 0.16), transparent);
+  pointer-events: none;
+}
+
 .drawer__head {
+  position: relative;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 24px 24px 12px;
+  height: var(--header-h);
+  padding: 0 0 0 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.drawer__head .icon-btn {
+  width: var(--header-h);
+  height: var(--header-h);
+  box-shadow: none;
+  border-left: 1px solid var(--line);
 }
 
 .drawer__title {
-  margin-top: 6px;
-  font-size: 24px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 20px;
 }
 
 .drawer__body {
@@ -303,7 +318,7 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
   flex: 1;
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 12px 24px 24px;
+  padding: 8px 28px 28px;
 }
 
 .drawer__view {
@@ -312,15 +327,13 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 
 .drawer__lines {
   position: relative;
-  display: grid;
-  gap: 10px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .drawer__summary {
-  margin-top: 20px;
+  margin-top: 24px;
 }
 
 .promo {
@@ -328,21 +341,17 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
   align-items: center;
   gap: 10px;
   height: 48px;
-  padding: 0 6px 0 14px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.04);
-  border: 1px dashed var(--line-strong);
+  padding: 0 0 0 14px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .promo--active {
-  border-style: solid;
-  border-color: rgb(44 229 200 / 0.5);
-  background: rgb(44 229 200 / 0.08);
+  box-shadow: inset 0 0 0 1px var(--signal);
+  background: var(--signal-dim);
 }
 
 .promo--active span {
   flex: 1;
-  font-weight: 600;
 }
 
 .promo__icon {
@@ -351,7 +360,7 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 }
 
 .promo--active .promo__icon {
-  color: var(--teal);
+  color: var(--signal);
 }
 
 .promo__input {
@@ -371,17 +380,18 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 }
 
 .promo__apply {
-  height: 36px;
-  padding: 0 14px;
-  border-radius: 10px;
+  align-self: stretch;
+  padding: 0 16px;
   font-size: 13px;
-  font-weight: 600;
-  background: rgb(255 255 255 / 0.07);
-  transition: background-color 0.2s;
+  border-left: 1px solid var(--line-strong);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
 }
 
 .promo__apply:hover {
-  background: rgb(255 255 255 / 0.12);
+  color: var(--bg);
+  background: var(--signal);
 }
 
 .promo__apply:disabled {
@@ -400,14 +410,15 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 }
 
 .totals {
-  margin: 20px 0 0;
+  margin: 24px 0 0;
 }
 
 .totals div {
   display: flex;
   justify-content: space-between;
-  padding: 6px 0;
+  padding: 8px 0;
   color: var(--text-muted);
+  border-bottom: 1px dashed var(--line);
 }
 
 .totals dd {
@@ -415,68 +426,65 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 }
 
 .totals__discount {
-  color: var(--teal);
+  color: var(--signal);
 }
 
 .totals__grand {
-  margin-top: 8px;
-  padding-top: 14px !important;
-  border-top: 1px solid var(--line);
+  margin-top: 12px;
+  padding-top: 0 !important;
+  border-bottom: 0 !important;
   color: var(--text) !important;
-  font-size: 20px;
-  font-weight: 600;
+  align-items: baseline;
+}
+
+.totals__grand dd {
+  font-family: var(--font-display);
+  font-size: 28px;
 }
 
 .drawer__cta {
   width: 100%;
   margin-top: 20px;
-  height: 54px;
+  height: 56px;
 }
 
 .done {
   display: flex;
   flex-direction: column;
-  align-items: center;
   justify-content: center;
-  text-align: center;
   padding: 40px 0;
 }
 
 .done__mark {
-  width: 96px;
-  height: 96px;
-  margin-bottom: 24px;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 28px;
   fill: none;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-width: 2;
 }
 
-.done__mark circle {
-  stroke: rgb(44 229 200 / 0.35);
-  stroke-dasharray: 183;
-  stroke-dashoffset: 183;
-  animation: draw 0.9s 0.2s var(--ease-out) forwards;
+.done__mark rect {
+  stroke: var(--line-strong);
+  stroke-dasharray: 232;
+  stroke-dashoffset: 232;
+  animation: draw 0.8s 0.2s var(--ease-in-out) forwards;
 }
 
 .done__mark path {
-  stroke: var(--teal);
+  stroke: var(--signal);
   stroke-dasharray: 40;
   stroke-dashoffset: 40;
-  filter: drop-shadow(0 0 8px rgb(44 229 200 / 0.7));
-  animation: draw 0.5s 0.8s var(--ease-out) forwards;
+  animation: draw 0.4s 0.8s var(--ease-out) forwards;
 }
 
 .done__title {
-  margin-top: 10px;
-  font-size: 28px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  margin-top: 8px;
+  font-size: 32px;
 }
 
 .done__text {
-  max-width: 32ch;
-  margin: 10px 0 28px;
+  max-width: 34ch;
+  margin: 12px 0 32px;
   color: var(--text-muted);
 }
 
@@ -486,22 +494,19 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 .step-back-leave-active {
   transition:
     transform 0.45s var(--ease-out),
-    opacity 0.3s,
-    filter 0.3s;
+    opacity 0.3s;
 }
 
 .step-forward-enter-from,
 .step-back-leave-to {
-  transform: translateX(60px) scale(0.98);
+  transform: translateX(48px);
   opacity: 0;
-  filter: blur(6px);
 }
 
 .step-forward-leave-to,
 .step-back-enter-from {
-  transform: translateX(-60px) scale(0.98);
+  transform: translateX(-48px);
   opacity: 0;
-  filter: blur(6px);
 }
 
 .line-move {
@@ -512,13 +517,13 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
   position: absolute;
   width: 100%;
   transition:
-    transform 0.4s var(--ease-out),
-    opacity 0.3s;
+    clip-path 0.4s var(--ease-in-out),
+    opacity 0.4s;
 }
 
 .line-leave-to {
-  transform: translateX(110%) rotate(3deg);
-  opacity: 0;
+  clip-path: inset(0 0 0 100%);
+  opacity: 0.4;
 }
 
 @keyframes draw {
@@ -529,17 +534,12 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
 
 @media (max-width: 560px) {
   .drawer__panel {
-    top: auto;
-    left: 0;
-    right: 0;
-    bottom: 0;
     width: 100%;
-    height: 92dvh;
-    border-radius: 28px 28px 0 0;
+    border-left: 0;
   }
 
   .drawer__head {
-    padding: 20px 16px 8px;
+    padding-left: 16px;
   }
 
   .drawer__body {

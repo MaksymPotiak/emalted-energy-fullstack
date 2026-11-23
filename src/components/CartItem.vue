@@ -45,19 +45,17 @@ const emit = defineEmits(['increment', 'decrement', 'remove'])
 <style scoped>
 .item {
   display: grid;
-  grid-template-columns: 84px minmax(0, 1fr) auto;
-  gap: 14px;
-  padding: 14px;
-  border-radius: var(--radius-m);
-  background: rgb(255 255 255 / 0.035);
-  border: 1px solid var(--line);
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
 }
 
 .item__thumb {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 12px;
-  background: linear-gradient(160deg, #121a45, #0a0f2b);
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -73,7 +71,7 @@ const emit = defineEmits(['increment', 'decrement', 'remove'])
 
 .item__name {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.3;
 }
 
@@ -84,7 +82,7 @@ const emit = defineEmits(['increment', 'decrement', 'remove'])
 }
 
 .item__stepper {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .item__side {
@@ -97,23 +95,24 @@ const emit = defineEmits(['increment', 'decrement', 'remove'])
 .item__remove {
   width: 34px;
   height: 34px;
+  box-shadow: none;
 }
 
 .item__remove:hover {
   color: var(--danger);
+  background: none;
 }
 
 .item__sum {
+  font-family: var(--font-display);
   font-size: 15px;
-  font-weight: 600;
   white-space: nowrap;
 }
 
 @media (max-width: 420px) {
   .item {
     grid-template-columns: 64px minmax(0, 1fr) auto;
-    gap: 10px;
-    padding: 12px;
+    gap: 12px;
   }
 }
 </style>

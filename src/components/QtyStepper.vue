@@ -40,10 +40,8 @@ const emit = defineEmits(['increment', 'decrement'])
 .stepper {
   display: inline-flex;
   align-items: center;
-  height: 36px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid var(--line);
+  height: 34px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .stepper__btn {
@@ -51,21 +49,15 @@ const emit = defineEmits(['increment', 'decrement'])
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 50%;
   color: var(--text-muted);
   transition:
     color 0.2s,
-    background-color 0.2s,
-    transform 0.3s var(--ease-spring);
+    background-color 0.2s;
 }
 
 .stepper__btn:hover:not(:disabled) {
-  color: var(--text);
-  background: rgb(255 255 255 / 0.08);
-}
-
-.stepper__btn:active:not(:disabled) {
-  transform: scale(0.85);
+  color: var(--bg);
+  background: var(--signal);
 }
 
 .stepper__btn:disabled {
@@ -74,17 +66,19 @@ const emit = defineEmits(['increment', 'decrement'])
 }
 
 .stepper__value {
-  min-width: 26px;
-  text-align: center;
+  min-width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
   font-size: 14px;
-  font-weight: 600;
+  border-inline: 1px solid var(--line-strong);
 }
 
 .roll-enter-active,
 .roll-leave-active {
   transition:
-    transform 0.22s var(--ease-out),
-    opacity 0.18s;
+    transform 0.2s var(--ease-out),
+    opacity 0.15s;
 }
 
 .roll-enter-from {

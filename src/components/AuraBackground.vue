@@ -7,10 +7,8 @@ let frame = 0
 function onPointerMove(event) {
   cancelAnimationFrame(frame)
   frame = requestAnimationFrame(() => {
-    const x = event.clientX / window.innerWidth - 0.5
-    const y = event.clientY / window.innerHeight - 0.5
-    root.value?.style.setProperty('--px', x.toFixed(3))
-    root.value?.style.setProperty('--py', y.toFixed(3))
+    root.value?.style.setProperty('--px', (event.clientX / window.innerWidth - 0.5).toFixed(3))
+    root.value?.style.setProperty('--py', (event.clientY / window.innerHeight - 0.5).toFixed(3))
   })
 }
 
@@ -23,10 +21,10 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="root" class="aura" aria-hidden="true">
-    <div class="aura__blob aura__blob--teal" />
+    <div class="aura__blob aura__blob--petrol" />
+    <div class="aura__blob aura__blob--blue" />
     <div class="aura__blob aura__blob--violet" />
-    <div class="aura__blob aura__blob--magenta" />
-    <div class="aura__grid" />
+    <div class="aura__grain" />
   </div>
 </template>
 
@@ -39,67 +37,62 @@ onBeforeUnmount(() => {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(120% 80% at 50% -10%, #0e1747 0%, transparent 60%),
-    var(--ink-950);
+  background: var(--bg);
 }
 
 .aura__blob {
   position: absolute;
-  width: 60vmax;
-  height: 60vmax;
   border-radius: 50%;
-  opacity: 0.55;
-  mix-blend-mode: screen;
   translate: calc(var(--px) * var(--depth)) calc(var(--py) * var(--depth));
-  transition: translate 1.2s var(--ease-out);
+  transition: translate 1.6s var(--ease-out);
 }
 
-.aura__blob--teal {
-  --depth: -60px;
-  top: -25vmax;
-  left: -15vmax;
-  background: radial-gradient(circle, rgb(44 229 200 / 0.45), transparent 62%);
-  animation: drift-a 26s ease-in-out infinite alternate;
+.aura__blob--petrol {
+  --depth: -50px;
+  top: -30vmax;
+  right: -20vmax;
+  width: 75vmax;
+  height: 75vmax;
+  background: radial-gradient(circle, rgb(0 193 182 / 0.32), transparent 62%);
+  animation: drift-a 30s ease-in-out infinite alternate;
+}
+
+.aura__blob--blue {
+  --depth: 70px;
+  top: 30vh;
+  left: -30vmax;
+  width: 70vmax;
+  height: 70vmax;
+  background: radial-gradient(circle, rgb(0 80 255 / 0.22), transparent 62%);
+  animation: drift-b 36s ease-in-out infinite alternate;
 }
 
 .aura__blob--violet {
-  --depth: 80px;
-  top: -10vmax;
-  right: -25vmax;
-  background: radial-gradient(circle, rgb(139 92 255 / 0.5), transparent 60%);
-  animation: drift-b 32s ease-in-out infinite alternate;
+  --depth: 30px;
+  bottom: -40vmax;
+  right: 0;
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient(circle, rgb(110 40 220 / 0.22), transparent 62%);
+  animation: drift-a 42s ease-in-out infinite alternate-reverse;
 }
 
-.aura__blob--magenta {
-  --depth: 40px;
-  bottom: -35vmax;
-  left: 20vmax;
-  opacity: 0.35;
-  background: radial-gradient(circle, rgb(224 92 255 / 0.45), transparent 60%);
-  animation: drift-a 38s ease-in-out infinite alternate-reverse;
-}
-
-.aura__grid {
+.aura__grain {
   position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 20%, transparent 75%);
-  opacity: 0.55;
+  inset: -50%;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 @keyframes drift-a {
   to {
-    transform: translate(12vmax, 8vmax) scale(1.15);
+    transform: translate(-8vmax, 10vmax) scale(1.1);
   }
 }
 
 @keyframes drift-b {
   to {
-    transform: translate(-10vmax, 14vmax) scale(0.9);
+    transform: translate(12vmax, -6vmax) scale(0.92);
   }
 }
 </style>

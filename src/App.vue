@@ -147,20 +147,26 @@ function freezeLeaving(el) {
 <template>
   <AuraBackground />
 
-  <AppHeader ref="header" :count="cart.count.value" :total="cart.total.value" @open-cart="openCart" />
+  <AppHeader
+    ref="header"
+    :count="cart.count.value"
+    :total="cart.total.value"
+    :product-count="products.length"
+    @open-cart="openCart"
+  />
 
   <main>
     <HeroSection :product-count="products.length" :category-count="categories.length" />
 
     <section id="catalog" class="catalog" aria-labelledby="catalog-title">
       <aside class="catalog__rail">
-        <div class="rail glass">
-          <h2 id="catalog-title" class="rail__title">Каталог</h2>
+        <div class="rail">
+          <h2 id="catalog-title" class="rail__title">Каталог <span>02</span></h2>
           <div class="rail__search">
             <SearchField v-model="query" />
             <Transition name="fade">
               <div v-if="!query" class="hints">
-                <span class="eyebrow">Спробуйте</span>
+                <span class="label">Спробуйте:</span>
                 <button
                   v-for="example in suggestions"
                   :key="example"
@@ -175,7 +181,7 @@ function freezeLeaving(el) {
           </div>
 
           <div class="rail__group">
-            <p class="eyebrow">Категорія</p>
+            <p class="rail__heading label">Категорія</p>
             <SegmentedControl
               v-model="category"
               :options="categoryOptions"
@@ -185,17 +191,17 @@ function freezeLeaving(el) {
           </div>
 
           <div class="rail__group">
-            <p class="eyebrow">Можливості</p>
+            <p class="rail__heading label">Можливості</p>
             <FacetChips v-model="tags" :options="tagOptions" label="Можливості обладнання" />
           </div>
 
           <div v-if="priceBounds" class="rail__group">
-            <p class="eyebrow">Ціна</p>
+            <p class="rail__heading label">Ціна</p>
             <PriceRange v-model="price" :bounds="priceBounds" :sample="priceSample" />
           </div>
 
           <div class="rail__group">
-            <p class="eyebrow">Сортування</p>
+            <p class="rail__heading label">Сортування</p>
             <SegmentedControl
               v-model="sortModel"
               :options="sortOptions"
@@ -208,9 +214,9 @@ function freezeLeaving(el) {
 
       <div class="catalog__main">
         <div class="catalog__bar">
-          <p class="catalog__count" aria-live="polite">
-            <span class="num">{{ visibleProducts.length }}</span>
-            {{ pluralize(visibleProducts.length, ['позиція', 'позиції', 'позицій']) }}
+          <p class="catalog__count num" aria-live="polite">
+            {{ visibleProducts.length }}
+            <small>{{ pluralize(visibleProducts.length, ['позиція', 'позиції', 'позицій']) }}</small>
           </p>
           <ActiveFilters :tokens="tokens" @remove="filters.removeToken" @clear="reset" />
         </div>
@@ -222,6 +228,7 @@ function freezeLeaving(el) {
         <EmptyState
           v-else-if="status === 'error'"
           tone="error"
+          mark="ERR"
           title="Каталог не завантажився"
           text="Перевірте з'єднання та спробуйте ще раз."
         >
@@ -231,6 +238,7 @@ function freezeLeaving(el) {
         <EmptyState
           v-else-if="!visibleProducts.length"
           title="Нічого не знайдено"
+          :mark="`0 / ${products.length}`"
           text="Змініть запит або приберіть частину фільтрів."
         >
           <button class="btn btn--ghost" type="button" @click="reset">Скинути фільтри</button>
@@ -241,6 +249,7 @@ function freezeLeaving(el) {
             v-for="(product, index) in visibleProducts"
             :key="product.id"
             :style="{ '--i': index }"
+            :index="index"
             :product="product"
             :category-label="categoryLabels[product.category]"
             :qty="cart.qtyOf(product.id)"
@@ -292,36 +301,48 @@ function freezeLeaving(el) {
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   align-items: start;
-  gap: 28px;
-  max-width: 1320px;
+  column-gap: 40px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 24px var(--page-pad) 96px;
-  scroll-margin-top: 80px;
+  padding: 0 var(--page-pad) 120px;
+  scroll-margin-top: var(--header-h);
 }
 
 .catalog__rail {
   position: sticky;
-  top: calc(var(--header-h) + 20px);
+  top: var(--header-h);
 }
 
 .rail {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  max-height: calc(100dvh - var(--header-h) - 40px);
+  gap: 28px;
+  max-height: calc(100dvh - var(--header-h));
+  padding: 28px 4px 28px 0;
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent;
-  padding: 22px;
-  border-radius: var(--radius-l);
-  box-shadow: var(--shadow-float);
 }
 
 .rail__title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
   font-size: 22px;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+}
+
+.rail__title span {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--signal);
+}
+
+.rail__search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .rail__group {
@@ -329,92 +350,82 @@ function freezeLeaving(el) {
   gap: 10px;
 }
 
-.rail__search {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 10px;
-}
-
 .hints {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-
-.hints .eyebrow {
-  margin-right: 4px;
+  align-items: baseline;
+  gap: 4px 12px;
+  font-size: 12px;
 }
 
 .hints__item {
-  padding: 5px 9px;
-  border-radius: 8px;
-  font-size: 11.5px;
   color: var(--text-muted);
-  background: rgb(255 255 255 / 0.04);
-  border: 1px dashed var(--line-strong);
+  text-decoration: underline dashed;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
   transition:
     color 0.2s,
-    border-color 0.2s,
-    background-color 0.2s;
+    text-decoration-color 0.2s;
 }
 
 .hints__item:hover {
-  color: var(--text);
-  border-color: rgb(49 182 255 / 0.6);
-  background: rgb(49 182 255 / 0.08);
+  color: var(--signal);
+  text-decoration-color: var(--signal);
+}
+
+.catalog__main {
+  padding-top: 28px;
 }
 
 .catalog__bar {
   display: flex;
   align-items: center;
-  gap: 12px 20px;
   flex-wrap: wrap;
-  min-height: 40px;
-  margin-bottom: 16px;
+  gap: 12px 20px;
+  min-height: 54px;
+  padding-bottom: 20px;
 }
 
 .catalog__count {
   flex: none;
-  color: var(--text-muted);
+  font-family: var(--font-display);
+  font-size: 22px;
 }
 
-.catalog__count .num {
-  color: var(--text);
-  font-weight: 600;
+.catalog__count small {
+  margin-left: 8px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .grid {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .grid-enter-active {
   transition:
     opacity 0.5s var(--ease-out),
-    transform 0.6s var(--ease-out),
-    filter 0.5s;
-  transition-delay: calc(min(var(--i), 8) * 40ms);
+    clip-path 0.7s var(--ease-out);
+  transition-delay: calc(min(var(--i), 8) * 45ms);
 }
 
 .grid-enter-from {
   opacity: 0;
-  transform: translateY(24px) scale(0.96);
-  filter: blur(8px);
+  clip-path: inset(0 0 100% 0);
 }
 
 .grid-leave-active {
   position: absolute;
-  transition:
-    opacity 0.25s,
-    transform 0.3s var(--ease-out);
+  transition: opacity 0.2s;
 }
 
 .grid-leave-to {
   opacity: 0;
-  transform: scale(0.92);
 }
 
 .grid-move {
@@ -423,11 +434,9 @@ function freezeLeaving(el) {
 
 .skeleton {
   aspect-ratio: 3 / 4;
-  border-radius: var(--radius-l);
-  background:
-    linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.06) 50%, transparent 70%) 0 0 / 200% 100%,
-    rgb(255 255 255 / 0.03);
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.04) 50%, transparent 70%) 0 0 / 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }
 
@@ -443,7 +452,7 @@ function freezeLeaving(el) {
 
 @keyframes shimmer {
   to {
-    background-position: -200% 0, 0 0;
+    background-position: -200% 0;
   }
 }
 
@@ -459,16 +468,13 @@ function freezeLeaving(el) {
   .rail {
     max-height: none;
     overflow: visible;
+    padding-right: 0;
   }
 }
 
 @media (max-width: 560px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-
-  .rail {
-    padding: 18px;
   }
 }
 </style>

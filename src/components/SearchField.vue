@@ -46,21 +46,17 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
 .search {
   display: flex;
   align-items: center;
-  height: 48px;
-  padding: 0 8px 0 14px;
-  border-radius: 14px;
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid var(--line);
-  transition:
-    border-color 0.25s,
-    box-shadow 0.35s var(--ease-out),
-    background-color 0.25s;
+  height: 52px;
+  padding: 0 6px 0 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transition: box-shadow 0.2s;
 }
 
 .search:focus-within {
-  border-color: rgb(49 182 255 / 0.6);
-  background: rgb(255 255 255 / 0.06);
-  box-shadow: 0 0 0 4px rgb(49 182 255 / 0.12);
+  box-shadow:
+    inset 0 0 0 1px var(--signal),
+    inset 0 -2px 0 var(--signal);
 }
 
 .search__icon {
@@ -90,25 +86,24 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onGlobalKey))
 .search__clear {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 36px;
+  height: 36px;
   color: var(--text-muted);
 }
 
 .search__clear:hover {
-  background: rgb(255 255 255 / 0.08);
+  color: var(--text);
+  background: var(--surface-2);
 }
 
 .search__kbd {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  margin-right: 4px;
-  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
   font-size: 12px;
   color: var(--text-dim);
-  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 </style>

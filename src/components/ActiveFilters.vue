@@ -12,9 +12,7 @@ const emit = defineEmits(['remove', 'clear'])
   <div class="active" aria-label="Активні фільтри">
     <TransitionGroup tag="ul" name="token" class="active__list">
       <li v-for="token in tokens" :key="token.key" class="token" :class="{ 'token--smart': token.fromQuery }">
-        <svg v-if="token.fromQuery" class="token__spark" viewBox="0 0 16 16" aria-hidden="true">
-          <path d="M8 1.5l1.6 4.9 4.9 1.6-4.9 1.6L8 14.5l-1.6-4.9L1.5 8l4.9-1.6z" />
-        </svg>
+        <span v-if="token.fromQuery" class="token__auto" title="Розпізнано із запиту">авто</span>
         <span>{{ token.label }}</span>
         <button type="button" class="token__remove" :aria-label="`Прибрати фільтр: ${token.label}`" @click="emit('remove', token)">
           <AppIcon name="close" :size="13" />
@@ -42,36 +40,35 @@ const emit = defineEmits(['remove', 'clear'])
 .token {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  height: 32px;
-  padding: 0 4px 0 12px;
-  border-radius: 999px;
+  gap: 8px;
+  height: 30px;
+  padding: 0 2px 0 10px;
   font-size: 13px;
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .token--smart {
-  border-color: transparent;
-  background:
-    linear-gradient(var(--ink-800), var(--ink-800)) padding-box,
-    var(--grad-aura) border-box;
-  padding-left: 9px;
+  padding-left: 0;
+  box-shadow: inset 0 0 0 1px rgb(0 255 185 / 0.45);
 }
 
-.token__spark {
-  width: 12px;
-  height: 12px;
-  fill: var(--teal);
-  filter: drop-shadow(0 0 4px rgb(44 229 200 / 0.8));
+.token__auto {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  padding: 0 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--bg);
+  background: var(--signal);
 }
 
 .token__remove {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
+  width: 26px;
+  height: 26px;
   color: var(--text-dim);
   transition:
     color 0.2s,
@@ -80,42 +77,37 @@ const emit = defineEmits(['remove', 'clear'])
 
 .token__remove:hover {
   color: var(--text);
-  background: rgb(255 255 255 / 0.1);
+  background: var(--surface-3);
 }
 
 .active__clear button {
-  height: 32px;
-  padding: 0 10px;
-  border-radius: 999px;
+  height: 30px;
+  padding: 0 8px;
   font-size: 13px;
-  color: var(--cyan);
-}
-
-.active__clear button:hover {
-  background: rgb(49 182 255 / 0.1);
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgb(0 255 185 / 0.4);
 }
 
 .token-enter-active {
   transition:
     opacity 0.3s,
-    transform 0.45s var(--ease-spring);
+    clip-path 0.4s var(--ease-out);
 }
 
 .token-leave-active {
   position: absolute;
-  transition:
-    opacity 0.2s,
-    transform 0.25s;
+  transition: opacity 0.2s;
 }
 
 .token-enter-from {
   opacity: 0;
-  transform: translateY(6px) scale(0.8);
+  clip-path: inset(0 100% 0 0);
 }
 
 .token-leave-to {
   opacity: 0;
-  transform: scale(0.8);
 }
 
 .token-move {

@@ -6,6 +6,7 @@ import { formatPrice } from '@/utils/format'
 defineProps({
   count: { type: Number, required: true },
   total: { type: Number, required: true },
+  productCount: { type: Number, default: 0 },
 })
 
 const emit = defineEmits(['open-cart'])
@@ -16,27 +17,36 @@ defineExpose({ cartButton })
 
 <template>
   <header class="header">
-    <div class="header__bar glass">
+    <div class="header__inner">
       <a class="brand" href="#top" aria-label="EMALTED ENERGY — на початок сторінки">
-        <span class="brand__mark" aria-hidden="true" />
-        <span class="brand__name">EMALTED<span class="brand__sub">ENERGY</span></span>
-        <span class="brand__tag">Компоненти АСУТП</span>
+        <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 3h12l6 6v12H3z" />
+          <path d="M8 8h6v8H8z" />
+        </svg>
+        <span class="brand__name">EMALTED<span>ENERGY</span></span>
       </a>
+
+      <nav class="header__nav label" aria-label="Розділи">
+        <a href="#catalog">Каталог <span class="num">{{ productCount }}</span></a>
+      </nav>
 
       <button
         ref="cartButton"
-        class="cart-btn"
+        class="cart"
         type="button"
         :aria-label="`Кошик, позицій: ${count}`"
         @click="emit('open-cart')"
       >
-        <span class="cart-btn__total num">{{ count ? formatPrice(total) : 'Кошик' }}</span>
-        <span class="cart-btn__icon">
-          <AppIcon name="cart" :size="20" />
-          <Transition name="badge">
-            <span v-if="count" :key="count" class="cart-btn__badge mono">{{ count }}</span>
+        <span class="cart__label">
+          <span class="label">Кошик</span>
+          <span class="cart__total num">{{ formatPrice(total) }}</span>
+        </span>
+        <span class="cart__count num" :class="{ 'cart__count--on': count }">
+          <Transition name="tick" mode="out-in">
+            <span :key="count">{{ count }}</span>
           </Transition>
         </span>
+        <AppIcon name="cart" :size="20" class="cart__icon" />
       </button>
     </div>
   </header>
@@ -47,182 +57,174 @@ defineExpose({ cartButton })
   position: sticky;
   top: 0;
   z-index: 30;
-  padding: 14px var(--page-pad) 0;
+  background: rgb(0 0 40 / 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
 }
 
-.header__bar {
+.header__inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  max-width: 1320px;
-  height: 58px;
+  gap: 32px;
+  max-width: 1440px;
+  height: var(--header-h);
   margin: 0 auto;
-  padding: 0 8px 0 18px;
-  border-radius: 999px;
-  background: rgb(9 12 34 / 0.82);
-  box-shadow: var(--shadow-float);
+  padding: 0 var(--page-pad);
 }
 
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-width: 0;
   color: inherit;
   text-decoration: none;
 }
 
 .brand__mark {
-  position: relative;
-  width: 24px;
-  height: 24px;
-  flex: none;
-  border-radius: 50%;
-  background: var(--grad-aura);
-  mask: radial-gradient(circle, #000 0 3.5px, transparent 4px 7px, #000 7.5px);
-  animation: spin 14s linear infinite;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 2;
 }
 
 .brand__name {
   display: flex;
-  gap: 0.45em;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.brand__sub {
-  font-weight: 400;
-  background: var(--grad-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.brand__tag {
-  padding-left: 12px;
-  border-left: 1px solid var(--line-strong);
-  font-size: 13px;
-  color: var(--text-dim);
-  white-space: nowrap;
-}
-
-.cart-btn {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  height: 44px;
-  padding: 0 4px 0 18px;
-  border-radius: 999px;
-  background: rgb(255 255 255 / 0.05);
-  border: 1px solid var(--line);
-  transition:
-    background-color 0.25s,
-    transform 0.35s var(--ease-spring);
-}
-
-.cart-btn:hover {
-  background: rgb(255 255 255 / 0.1);
-}
-
-.cart-btn:active {
-  transform: scale(0.96);
-}
-
-.cart-btn__total {
+  gap: 0.5em;
+  font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
-.cart-btn__icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  color: #041022;
-  background: var(--grad-accent);
+.brand__name span {
+  font-weight: 300;
+  color: var(--text-muted);
 }
 
-.cart-btn__badge {
-  position: absolute;
-  top: -6px;
-  right: -6px;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 700;
+.header__nav {
+  flex: 1;
+  padding-left: 32px;
+  border-left: 1px solid var(--line);
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.header__nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.header__nav a:hover {
   color: var(--text);
-  background: var(--ink-950);
-  border: 1px solid var(--line-strong);
 }
 
-.badge-enter-active {
+.header__nav .num {
+  margin-left: 6px;
+  color: var(--signal);
+}
+
+.cart {
+  display: flex;
+  align-items: stretch;
+  height: var(--header-h);
+  margin-right: calc(var(--page-pad) * -1);
+  border-left: 1px solid var(--line);
+  transition: background-color 0.25s;
+}
+
+.cart:hover {
+  background: var(--surface);
+}
+
+.cart__label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  padding: 0 18px;
+  line-height: 1.25;
+}
+
+.cart__total {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.cart__count {
+  display: grid;
+  place-items: center;
+  min-width: 56px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text-dim);
+  border-left: 1px solid var(--line);
+  overflow: hidden;
   transition:
-    transform 0.5s var(--ease-spring),
+    background-color 0.3s,
+    color 0.3s;
+}
+
+.cart__count--on {
+  color: var(--bg);
+  background: var(--signal);
+}
+
+.cart__icon {
+  display: none;
+}
+
+.tick-enter-active,
+.tick-leave-active {
+  transition:
+    transform 0.3s var(--ease-out),
     opacity 0.2s;
 }
 
-.badge-leave-active {
-  position: absolute;
-  transition:
-    transform 0.25s,
-    opacity 0.25s;
-}
-
-.badge-enter-from {
-  transform: translateY(8px) scale(0.4);
+.tick-enter-from {
+  transform: translateY(100%);
   opacity: 0;
 }
 
-.badge-leave-to {
-  transform: translateY(-8px) scale(0.6);
+.tick-leave-to {
+  transform: translateY(-100%);
   opacity: 0;
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(1turn);
-  }
-}
-
-@media (max-width: 640px) {
-  .brand__tag {
+@media (max-width: 720px) {
+  .header__nav {
     display: none;
   }
 
-  .cart-btn__total {
-    font-size: 13px;
+  .header__inner {
+    justify-content: space-between;
   }
 }
 
 @media (max-width: 420px) {
-  .header__bar {
-    padding-left: 14px;
-  }
-
-  .brand {
-    gap: 10px;
-  }
-
   .brand__name {
-    font-size: 14px;
-    letter-spacing: 0.08em;
+    font-size: 12px;
   }
 
-  .cart-btn {
-    padding-left: 4px;
+  .cart__label {
+    padding: 0 12px;
   }
 
-  .cart-btn__total {
+  .cart__label .label {
     display: none;
+  }
+
+  .cart__total {
+    font-size: 13px;
+  }
+
+  .cart__count {
+    min-width: 48px;
   }
 }
 </style>

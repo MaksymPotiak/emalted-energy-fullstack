@@ -3,16 +3,13 @@ defineProps({
   title: { type: String, required: true },
   text: { type: String, default: '' },
   tone: { type: String, default: 'neutral' },
+  mark: { type: String, default: '0' },
 })
 </script>
 
 <template>
   <div class="empty" :class="`empty--${tone}`" role="status">
-    <div class="empty__glyph" aria-hidden="true">
-      <span />
-      <span />
-      <span />
-    </div>
+    <p class="empty__mark" aria-hidden="true">{{ mark }}</p>
     <p class="empty__title">{{ title }}</p>
     <p v-if="text" class="empty__text">{{ text }}</p>
     <div v-if="$slots.default" class="empty__actions">
@@ -23,73 +20,36 @@ defineProps({
 
 <style scoped>
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: clamp(40px, 8vw, 72px) 24px;
+  display: grid;
+  justify-items: start;
+  padding: clamp(32px, 6vw, 64px) 0;
 }
 
-.empty__glyph {
-  position: relative;
-  width: 76px;
-  height: 76px;
-  margin-bottom: 24px;
+.empty__mark {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 9vw, 112px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
 }
 
-.empty__glyph span {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border: 1px solid rgb(49 182 255 / 0.5);
-  animation: pulse 3s var(--ease-out) infinite;
-}
-
-.empty__glyph span:nth-child(2) {
-  animation-delay: 1s;
-}
-
-.empty__glyph span:nth-child(3) {
-  inset: 26px;
-  border: 0;
-  background: var(--grad-accent);
-  box-shadow: 0 0 24px rgb(49 182 255 / 0.6);
-  animation: none;
-}
-
-.empty--error .empty__glyph span {
-  border-color: rgb(255 92 122 / 0.5);
-}
-
-.empty--error .empty__glyph span:nth-child(3) {
-  background: var(--danger);
-  box-shadow: 0 0 24px rgb(255 92 122 / 0.6);
+.empty--error .empty__mark {
+  -webkit-text-stroke-color: var(--danger);
 }
 
 .empty__title {
+  margin-top: 20px;
   font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 500;
 }
 
 .empty__text {
-  max-width: 36ch;
-  margin-top: 8px;
+  max-width: 40ch;
+  margin-top: 6px;
   color: var(--text-muted);
 }
 
 .empty__actions {
   margin-top: 24px;
-}
-
-@keyframes pulse {
-  from {
-    transform: scale(0.4);
-    opacity: 1;
-  }
-  to {
-    transform: scale(1.2);
-    opacity: 0;
-  }
 }
 </style>

@@ -68,8 +68,8 @@ const bins = computed(() => {
 })
 
 const fillStyle = computed(() => ({
-  left: `calc(9px + ${loStep.value / STEPS} * (100% - 18px))`,
-  right: `calc(9px + ${1 - hiStep.value / STEPS} * (100% - 18px))`,
+  left: `calc(7px + ${loStep.value / STEPS} * (100% - 14px))`,
+  right: `calc(7px + ${1 - hiStep.value / STEPS} * (100% - 14px))`,
 }))
 </script>
 
@@ -122,45 +122,43 @@ const fillStyle = computed(() => ({
   justify-content: space-between;
   gap: 10px;
   font-size: 14px;
-  font-weight: 500;
 }
 
 .price__values span {
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--line-strong), transparent);
+  background: var(--line);
 }
 
 .price__hist {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 44px;
+  gap: 2px;
+  height: 48px;
   margin-top: 14px;
-  padding: 0 9px;
+  padding: 0 7px;
+  border-bottom: 1px solid var(--line);
 }
 
 .price__bar {
   flex: 1;
-  border-radius: 3px 3px 1px 1px;
-  background: rgb(255 255 255 / 0.1);
+  background: var(--surface-3);
   transition:
-    height 0.5s var(--ease-spring),
-    background-color 0.3s;
+    height 0.45s var(--ease-out),
+    background-color 0.25s;
 }
 
 .price__bar--active {
-  background: linear-gradient(180deg, var(--cyan), rgb(139 92 255 / 0.6));
+  background: var(--signal);
 }
 
 .price__bar--active.price__bar--empty {
-  background: rgb(49 182 255 / 0.25);
+  background: rgb(0 255 185 / 0.25);
 }
 
 .price__track {
   position: relative;
-  height: 24px;
-  margin-top: 2px;
+  height: 28px;
 }
 
 .price__track::before,
@@ -168,20 +166,18 @@ const fillStyle = computed(() => ({
   content: '';
   position: absolute;
   top: 50%;
-  height: 3px;
-  border-radius: 3px;
+  height: 2px;
   translate: 0 -50%;
 }
 
 .price__track::before {
-  left: 9px;
-  right: 9px;
-  background: rgb(255 255 255 / 0.1);
+  left: 7px;
+  right: 7px;
+  background: var(--line-strong);
 }
 
 .price__fill {
-  background: var(--grad-accent);
-  box-shadow: 0 0 12px rgb(49 182 255 / 0.5);
+  background: var(--signal);
 }
 
 .price__track input {
@@ -200,46 +196,34 @@ const fillStyle = computed(() => ({
 }
 
 .price__track input::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--text);
+  width: 14px;
+  height: 22px;
   border: 0;
-  box-shadow:
-    0 0 0 4px rgb(49 182 255 / 0.25),
-    0 4px 12px rgb(0 0 0 / 0.5);
-  cursor: grab;
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: inset 0 0 0 4px var(--bg);
+  cursor: ew-resize;
   pointer-events: auto;
   -webkit-appearance: none;
-  transition: box-shadow 0.25s, transform 0.3s var(--ease-spring);
 }
 
 .price__track input::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: var(--text);
+  width: 14px;
+  height: 22px;
   border: 0;
-  box-shadow:
-    0 0 0 4px rgb(49 182 255 / 0.25),
-    0 4px 12px rgb(0 0 0 / 0.5);
-  cursor: grab;
+  border-radius: 0;
+  background: var(--text);
+  box-shadow: inset 0 0 0 4px var(--bg);
+  cursor: ew-resize;
   pointer-events: auto;
 }
 
-.price__track input:active::-webkit-slider-thumb {
-  cursor: grabbing;
-  transform: scale(1.15);
-  box-shadow:
-    0 0 0 7px rgb(49 182 255 / 0.3),
-    0 4px 12px rgb(0 0 0 / 0.5);
+.price__track input:active::-webkit-slider-thumb,
+.price__track input:focus-visible::-webkit-slider-thumb {
+  background: var(--signal);
 }
 
 .price__track input:focus-visible {
   outline: none;
-}
-
-.price__track input:focus-visible::-webkit-slider-thumb {
-  box-shadow: 0 0 0 4px var(--cyan);
 }
 </style>

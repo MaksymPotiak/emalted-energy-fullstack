@@ -6,57 +6,86 @@ defineProps({
   categoryCount: { type: Number, required: true },
 })
 
-const chips = [
-  { text: 'OPC UA', x: '2%', y: '16%', delay: '0s' },
-  { text: 'Modbus TCP', x: '62%', y: '4%', delay: '-2s' },
-  { text: '4–20 мА', x: '70%', y: '76%', delay: '-4s' },
-  { text: 'SIL 2', x: '0%', y: '72%', delay: '-1s' },
+const callouts = [
+  { text: 'до 32 модулів', side: 'left', points: [[200, 72], [160, 30], [14, 30]] },
+  { text: '2 × Ethernet', side: 'right', points: [[270, 118], [336, 40], [392, 40]] },
+  { text: 'LED на канал', side: 'left', points: [[113, 150], [70, 262], [8, 262]] },
+  { text: 'OPC UA · Modbus TCP', side: 'right', points: [[200, 226], [250, 282], [392, 282]] },
 ]
+
+const pct = ([x, y]) => ({ x: (x / 400) * 100, y: (y / 300) * 100 })
+
+const toPath = (points) => points.map(([x, y]) => `${x},${y}`).join(' ')
 </script>
 
 <template>
   <section id="top" class="hero">
-    <div class="hero__copy">
-      <p class="eyebrow">Каталог обладнання</p>
-      <h1 class="hero__title">
-        Компоненти для <span class="hero__accent">автоматизації</span> та енергетики
-      </h1>
+    <p class="hero__meta label">
+      <span>01</span>
+      <span>Каталог обладнання</span>
+      <span>Ціни з ПДВ</span>
+    </p>
+
+    <h1 class="hero__title">
+      Компоненти для <em>автоматизації</em> та енергетики
+    </h1>
+
+    <figure class="hero__device" aria-hidden="true">
+      <div class="hero__stage">
+        <img :src="assetUrl('images/c540.svg')" alt="" width="400" height="300" />
+        <svg class="hero__leaders" viewBox="0 0 400 300">
+          <polyline
+            v-for="(c, i) in callouts"
+            :key="c.text"
+            :points="toPath(c.points)"
+            pathLength="1"
+            :style="{ animationDelay: `${0.6 + i * 0.15}s` }"
+          />
+        </svg>
+        <template v-for="(c, i) in callouts" :key="c.text">
+          <span
+            class="hero__pin"
+            :style="{ left: `${pct(c.points[0]).x}%`, top: `${pct(c.points[0]).y}%`, animationDelay: `${0.5 + i * 0.15}s` }"
+          />
+          <span
+            class="hero__callout label"
+            :style="{
+              [c.side]: `${c.side === 'left' ? pct(c.points[2]).x : 100 - pct(c.points[2]).x}%`,
+              top: `${pct(c.points[2]).y}%`,
+              animationDelay: `${0.9 + i * 0.15}s`,
+            }"
+          >
+            <b class="num">0{{ i + 1 }}</b>{{ c.text }}
+          </span>
+        </template>
+      </div>
+      <figcaption class="hero__caption label">C-540 / контролер середнього класу</figcaption>
+    </figure>
+
+    <div class="hero__foot">
       <p class="hero__lead">
-        Контролери, приводи, датчики й облік енергії для промислових об'єктів. Ціни з ПДВ.
+        Контролери, приводи, датчики й облік енергії для промислових об'єктів.
       </p>
-      <dl class="hero__stats">
+      <dl class="hero__facts">
         <div>
-          <dt class="eyebrow">Позицій</dt>
-          <dd class="mono">{{ productCount }}</dd>
+          <dt class="label">Позицій</dt>
+          <dd class="num">{{ productCount }}</dd>
         </div>
         <div>
-          <dt class="eyebrow">Категорій</dt>
-          <dd class="mono">{{ categoryCount }}</dd>
+          <dt class="label">Категорій</dt>
+          <dd class="num">{{ categoryCount }}</dd>
         </div>
         <div>
-          <dt class="eyebrow">Відвантаження</dt>
-          <dd class="mono">1–2 дні</dd>
+          <dt class="label">Відвантаження</dt>
+          <dd>1–2 дні</dd>
         </div>
       </dl>
-      <a class="btn btn--primary hero__cta" href="#catalog">Перейти до каталогу</a>
-    </div>
-
-    <div class="hero__visual" aria-hidden="true">
-      <div class="hero__stage glass">
-        <img :src="assetUrl('images/c540.svg')" alt="" width="400" height="300" />
-        <div class="hero__readout mono">
-          <span>LINE 01</span>
-          <strong>RUN</strong>
-        </div>
-      </div>
-      <span
-        v-for="chip in chips"
-        :key="chip.text"
-        class="hero__chip glass mono"
-        :style="{ left: chip.x, top: chip.y, animationDelay: chip.delay }"
-      >
-        <i />{{ chip.text }}
-      </span>
+      <a class="btn btn--primary hero__cta" href="#catalog">
+        Перейти до каталогу
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
     </div>
   </section>
 </template>
@@ -64,190 +93,226 @@ const chips = [
 <style scoped>
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(32px, 5vw, 80px);
-  max-width: 1320px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 24px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(48px, 9vw, 120px) var(--page-pad) clamp(40px, 6vw, 80px);
+  padding: clamp(32px, 5vw, 64px) var(--page-pad) clamp(48px, 7vw, 96px);
 }
 
-.hero__copy {
-  animation: rise 0.9s var(--ease-out) both;
+.hero__meta {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 32px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero__meta span:first-child {
+  color: var(--signal);
+}
+
+.hero__meta span:last-child {
+  margin-left: auto;
 }
 
 .hero__title {
-  margin-top: 18px;
-  font-size: clamp(30px, 4.6vw, 58px);
-  line-height: 1.12;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.hero__accent {
-  display: inline-block;
-  padding: 0.18em 0.08em 0.12em;
-  margin: -0.18em -0.08em -0.12em;
-  background: var(--grad-aura);
-  background-size: 200% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmer 8s ease-in-out infinite alternate;
-}
-
-.hero__lead {
-  max-width: 46ch;
-  margin-top: 22px;
-  font-size: clamp(16px, 1.6vw, 19px);
-  color: var(--text-muted);
-}
-
-.hero__stats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 40px;
-  margin: 36px 0 0;
-}
-
-.hero__stats dd {
-  margin: 6px 0 0;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.hero__cta {
-  margin-top: 40px;
-  text-decoration: none;
-}
-
-.hero__visual {
   position: relative;
-  aspect-ratio: 1 / 0.9;
-  animation: rise 1.1s 0.15s var(--ease-out) both;
+  z-index: 2;
+  grid-column: 1 / 11;
+  grid-row: 2;
+  align-self: start;
+  margin-top: clamp(28px, 4vw, 56px);
+  font-size: clamp(34px, 5.4vw, 82px);
+  line-height: 1.06;
+  text-wrap: balance;
+  animation: reveal 1s var(--ease-out) both;
+}
+
+.hero__title em {
+  font-style: normal;
+  color: var(--signal);
+}
+
+.hero__device {
+  position: relative;
+  z-index: 1;
+  grid-column: 7 / -1;
+  grid-row: 3;
+  margin: 24px 0 0;
 }
 
 .hero__stage {
-  position: absolute;
-  inset: 10% 8%;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-float);
-  overflow: hidden;
+  position: relative;
+  aspect-ratio: 4 / 3;
 }
 
 .hero__stage::before {
   content: '';
   position: absolute;
-  inset: -40%;
-  background: conic-gradient(
-    from 0deg,
-    transparent,
-    rgb(44 229 200 / 0.3),
-    transparent 30%,
-    rgb(139 92 255 / 0.35),
-    transparent 60%
-  );
-  animation: rotate 16s linear infinite;
-}
-
-.hero__stage::after {
-  content: '';
-  position: absolute;
-  inset: 1px;
-  border-radius: inherit;
-  background: radial-gradient(circle at 50% 40%, #151d48, #090d26 70%);
+  inset: 10% 15%;
+  background: radial-gradient(closest-side, rgb(0 193 182 / 0.2), transparent);
 }
 
 .hero__stage img {
   position: relative;
-  z-index: 1;
-  width: 86%;
-  animation: float 7s ease-in-out infinite;
+  width: 100%;
+  animation: rise 1.2s 0.2s var(--ease-out) both;
 }
 
-.hero__readout {
+.hero__leaders {
   position: absolute;
-  z-index: 1;
-  bottom: 20px;
-  left: 22px;
-  display: flex;
-  gap: 10px;
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--text-dim);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.35);
+  stroke-width: 0.6;
 }
 
-.hero__readout strong {
-  color: var(--teal);
+.hero__leaders polyline {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.9s var(--ease-in-out) forwards;
 }
 
-.hero__chip {
+.hero__pin {
   position: absolute;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
+  width: 7px;
+  height: 7px;
+  translate: -50% -50%;
+  background: var(--signal);
+  box-shadow: 0 0 0 4px rgb(0 255 185 / 0.15);
+  animation: pop 0.4s var(--ease-spring) both;
+}
+
+.hero__callout {
+  position: absolute;
+  translate: 0 -100%;
+  padding-bottom: 6px;
   white-space: nowrap;
-  box-shadow: var(--shadow-float);
-  animation: bob 6s ease-in-out infinite;
+  color: var(--text-muted);
+  animation: fade 0.6s var(--ease-out) both;
 }
 
-.hero__chip i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--teal);
-  box-shadow: 0 0 10px var(--teal);
+.hero__callout b {
+  margin-right: 8px;
+  font-weight: 400;
+  color: var(--signal);
+}
+
+.hero__caption {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.hero__foot {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / 6;
+  grid-row: 3;
+  align-self: end;
+  margin-top: 48px;
+}
+
+.hero__lead {
+  max-width: 34ch;
+  font-size: clamp(17px, 1.5vw, 20px);
+  color: var(--text-muted);
+}
+
+.hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  margin: 32px 0 0;
+  border-top: 1px solid var(--line);
+}
+
+.hero__facts div {
+  padding: 14px 20px 0 0;
+}
+
+.hero__facts div + div {
+  padding-left: 20px;
+  border-left: 1px solid var(--line);
+}
+
+.hero__facts dd {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+}
+
+.hero__cta {
+  margin-top: 36px;
+  min-width: 260px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(20px);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(24px);
-    filter: blur(8px);
+    transform: translateY(30px);
   }
 }
 
-@keyframes float {
-  50% {
-    transform: translateY(-12px) rotate(-1deg);
-  }
-}
-
-@keyframes bob {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes rotate {
+@keyframes draw {
   to {
-    transform: rotate(1turn);
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes shimmer {
-  to {
-    background-position: 100% 0;
+@keyframes pop {
+  from {
+    scale: 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
   }
 }
 
 @media (max-width: 900px) {
-  .hero {
-    grid-template-columns: 1fr;
+  .hero__title,
+  .hero__device,
+  .hero__foot {
+    grid-column: 1 / -1;
+    grid-row: auto;
   }
 
-  .hero__visual {
+  .hero__device {
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero__leaders,
+  .hero__pin,
+  .hero__callout,
+  .hero__meta span:last-child {
+    display: none;
+  }
+
+  .hero__facts dd {
+    font-size: 18px;
+  }
+
+  .hero__cta {
     width: 100%;
-    max-width: 520px;
-    justify-self: center;
   }
 }
 </style>

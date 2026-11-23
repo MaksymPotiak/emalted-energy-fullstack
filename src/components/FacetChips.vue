@@ -34,37 +34,33 @@ function toggle(value) {
 
 <style scoped>
 .facets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .facet {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  height: 34px;
-  padding: 0 12px 0 10px;
-  border-radius: 999px;
+  gap: 10px;
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
   font-size: 13px;
+  text-align: left;
   color: var(--text-muted);
-  background: rgb(255 255 255 / 0.03);
-  border: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   transition:
     color 0.2s,
-    background-color 0.25s,
-    border-color 0.25s,
-    transform 0.35s var(--ease-spring),
-    opacity 0.25s;
+    background-color 0.2s,
+    opacity 0.2s;
 }
 
 .facet:hover:not(:disabled) {
   color: var(--text);
-  border-color: var(--line-strong);
-}
-
-.facet:active:not(:disabled) {
-  transform: scale(0.94);
+  background: var(--surface);
 }
 
 .facet:disabled {
@@ -73,34 +69,45 @@ function toggle(value) {
 }
 
 .facet__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1px solid var(--text-dim);
+  position: relative;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  box-shadow: inset 0 0 0 1px var(--text-dim);
   transition:
-    background-color 0.25s,
-    box-shadow 0.25s,
-    border-color 0.25s;
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
 
 .facet__count {
+  margin-left: auto;
   font-size: 11px;
   color: var(--text-dim);
 }
 
 .facet--on {
   color: var(--text);
-  background: rgb(44 229 200 / 0.1);
-  border-color: rgb(44 229 200 / 0.5);
+  background: var(--signal-dim);
 }
 
 .facet--on .facet__dot {
-  border-color: var(--teal);
-  background: var(--teal);
-  box-shadow: 0 0 10px var(--teal);
+  background: var(--signal);
+  box-shadow: none;
+}
+
+.facet--on .facet__dot::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 7px;
+  border: solid var(--bg);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
 }
 
 .facet--on .facet__count {
-  color: var(--teal);
+  color: var(--signal);
 }
 </style>

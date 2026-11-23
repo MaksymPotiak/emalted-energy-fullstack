@@ -77,7 +77,7 @@ function submit() {
 
     <div ref="fieldsRoot" class="checkout__fields">
       <fieldset class="checkout__group">
-        <legend class="eyebrow">Контактні дані</legend>
+        <legend class="label">Контактні дані</legend>
 
         <label class="field" :class="{ 'field--error': errorOf('name') }">
           <span class="field__label">Ім'я та прізвище</span>
@@ -126,7 +126,7 @@ function submit() {
       </fieldset>
 
       <fieldset class="checkout__group">
-        <legend class="eyebrow">Отримання</legend>
+        <legend class="label">Отримання</legend>
         <SegmentedControl
           v-model="form.delivery"
           :options="deliveryOptions"
@@ -169,7 +169,7 @@ function submit() {
 
     <div class="checkout__submit">
       <div>
-        <span class="eyebrow">До сплати</span>
+        <span class="label">До сплати</span>
         <p class="checkout__total num">{{ formatPrice(total) }}</p>
       </div>
       <button class="btn btn--primary" type="submit">
@@ -190,49 +190,50 @@ function submit() {
 .checkout__back {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   align-self: flex-start;
-  padding: 6px 10px 6px 6px;
-  border-radius: 999px;
+  height: 36px;
+  margin-top: 8px;
   font-size: 14px;
   color: var(--text-muted);
 }
 
 .checkout__back:hover {
-  color: var(--text);
-  background: rgb(255 255 255 / 0.06);
+  color: var(--signal);
 }
 
 .checkout__fields {
   flex: 1;
-  margin-top: 16px;
+  margin-top: 12px;
 }
 
 .checkout__group {
   display: grid;
-  gap: 14px;
-  margin: 0 0 26px;
+  gap: 16px;
+  margin: 0 0 28px;
   padding: 0;
   border: 0;
 }
 
 .checkout__group legend {
-  margin-bottom: 14px;
+  width: 100%;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
 .checkout__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 .checkout__note {
   padding: 14px 16px;
-  border-radius: 14px;
   font-size: 14px;
   color: var(--text-muted);
-  background: rgb(255 255 255 / 0.04);
-  border: 1px dashed var(--line-strong);
+  border-left: 2px solid var(--signal);
+  background: var(--surface);
 }
 
 .field {
@@ -254,30 +255,27 @@ function submit() {
 .field textarea {
   width: 100%;
   min-width: 0;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.04);
-  border: 1px solid var(--line);
+  padding: 12px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
   outline: none;
   resize: vertical;
-  transition:
-    border-color 0.2s,
-    box-shadow 0.3s var(--ease-out);
+  transition: border-color 0.2s;
 }
 
 .field input:focus,
 .field textarea:focus {
-  border-color: rgb(49 182 255 / 0.6);
-  box-shadow: 0 0 0 4px rgb(49 182 255 / 0.12);
+  border-bottom-color: var(--signal);
 }
 
 .field--error input {
-  border-color: rgb(255 92 122 / 0.7);
-  animation: shake 0.4s;
+  border-bottom-color: var(--danger);
 }
 
 .field__error {
-  min-height: 0;
+  font-family: var(--font-mono);
   font-size: 12px;
   color: var(--danger);
 }
@@ -293,22 +291,22 @@ function submit() {
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin: 0 -24px -24px;
-  padding: 18px 24px 24px;
-  background: linear-gradient(transparent, var(--ink-900) 30%);
+  margin: 0 -28px -28px;
+  padding: 16px 28px 28px;
+  background: var(--bg);
+  border-top: 1px solid var(--line);
 }
 
 .checkout__total {
   margin-top: 2px;
+  font-family: var(--font-display);
   font-size: 22px;
-  font-weight: 600;
 }
 
-.reveal-enter-active,
-.reveal-leave-active {
+.reveal-enter-active {
   transition:
     opacity 0.3s,
-    transform 0.4s var(--ease-out);
+    clip-path 0.45s var(--ease-out);
 }
 
 .reveal-leave-active {
@@ -318,16 +316,7 @@ function submit() {
 
 .reveal-enter-from {
   opacity: 0;
-  transform: translateY(-8px);
-}
-
-@keyframes shake {
-  25% {
-    transform: translateX(-4px);
-  }
-  75% {
-    transform: translateX(4px);
-  }
+  clip-path: inset(0 0 100% 0);
 }
 
 @media (max-width: 480px) {

@@ -122,7 +122,7 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 
             <div class="sheet__info">
               <div class="sheet__top">
-                <p class="eyebrow">{{ categoryLabel }} · {{ current.sku }}</p>
+                <p class="label">{{ categoryLabel }} · {{ current.sku }}</p>
                 <button
                   ref="closeButton"
                   class="icon-btn"
@@ -176,60 +176,50 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
   z-index: 60;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 32px;
 }
 
 .sheet__backdrop {
   position: absolute;
   inset: 0;
-  background: rgb(3 5 18 / 0.62);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: rgb(0 0 20 / 0.72);
 }
 
 .sheet__panel {
   position: relative;
-  width: min(980px, 100%);
-  max-height: calc(100dvh - 48px);
+  width: min(1040px, 100%);
+  max-height: calc(100dvh - 64px);
   overflow: auto;
-  border-radius: 32px;
-  background: var(--glass-strong);
-  backdrop-filter: blur(30px) saturate(140%);
-  -webkit-backdrop-filter: blur(30px) saturate(140%);
-  border: 1px solid var(--line-strong);
-  box-shadow:
-    0 40px 120px -20px rgb(0 0 0 / 0.8),
-    0 0 80px -30px rgb(49 182 255 / 0.5);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
   transform-origin: center;
   will-change: transform;
 }
 
 .sheet__content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 32px;
-  padding: 20px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
 }
 
 .sheet__media {
   display: grid;
   place-items: center;
   min-height: 100%;
-  border-radius: 24px;
   background:
-    radial-gradient(circle at 50% 40%, rgb(49 182 255 / 0.22), transparent 60%),
-    linear-gradient(160deg, #141d4d, #090e29);
+    radial-gradient(closest-side, rgb(0 193 182 / 0.18), transparent),
+    var(--surface);
+  border-right: 1px solid var(--line);
 }
 
 .sheet__media img {
   width: 100%;
-  animation: hover 6s ease-in-out infinite;
 }
 
 .sheet__info {
   display: flex;
   flex-direction: column;
-  padding: 12px 8px 8px 0;
+  padding: 28px 32px 32px;
 }
 
 .sheet__top {
@@ -240,11 +230,9 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 }
 
 .sheet__title {
-  margin-top: 14px;
-  font-size: clamp(22px, 2.8vw, 30px);
+  margin-top: 20px;
+  font-size: clamp(22px, 2.6vw, 30px);
   line-height: 1.2;
-  font-weight: 500;
-  letter-spacing: -0.02em;
 }
 
 .sheet__desc {
@@ -253,15 +241,16 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 }
 
 .sheet__specs {
-  margin: 24px 0 0;
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
 }
 
 .sheet__specs div {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 16px;
   padding: 11px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px dashed var(--line);
   font-size: 14px;
 }
 
@@ -271,7 +260,6 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 
 .sheet__specs dd {
   margin: 0;
-  text-align: right;
 }
 
 .sheet__buy {
@@ -281,31 +269,25 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
   flex-wrap: wrap;
   gap: 16px;
   margin-top: auto;
-  padding-top: 28px;
+  padding-top: 32px;
 }
 
 .sheet__price {
-  font-size: 26px;
-  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: 28px;
 }
 
 .swap-enter-active,
 .swap-leave-active {
   transition:
     opacity 0.2s,
-    transform 0.35s var(--ease-spring);
+    transform 0.3s var(--ease-out);
 }
 
 .swap-enter-from,
 .swap-leave-to {
   opacity: 0;
-  transform: scale(0.9);
-}
-
-@keyframes hover {
-  50% {
-    transform: translateY(-8px);
-  }
+  transform: translateY(8px);
 }
 
 @media (max-width: 760px) {
@@ -316,21 +298,21 @@ const add = () => emit('add', current.value.id, media.value.getBoundingClientRec
 
   .sheet__panel {
     max-height: 92dvh;
-    border-radius: 28px 28px 0 0;
+    clip-path: none;
   }
 
   .sheet__content {
     grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 14px;
   }
 
   .sheet__media {
     aspect-ratio: 4 / 3;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .sheet__info {
-    padding: 0 6px 8px;
+    padding: 20px 16px 16px;
   }
 }
 </style>
