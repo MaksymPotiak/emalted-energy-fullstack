@@ -17,6 +17,9 @@ const props = defineProps({
   promoCode: { type: String, default: '' },
   promoHint: { type: String, default: '' },
   promoError: { type: String, default: '' },
+  promoPending: { type: Boolean, default: false },
+  orderPending: { type: Boolean, default: false },
+  orderError: { type: String, default: '' },
   order: { type: Object, default: null },
   maxQty: { type: Number, required: true },
 })
@@ -186,7 +189,7 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
                         autocomplete="off"
                         spellcheck="false"
                       />
-                      <button class="promo__apply" type="submit" :disabled="!promoInput.trim()">
+                      <button class="promo__apply" type="submit" :disabled="!promoInput.trim() || promoPending">
                         Застосувати
                       </button>
                     </form>
@@ -227,6 +230,8 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
                 key="checkout"
                 class="drawer__view"
                 :total="total"
+                :pending="orderPending"
+                :error="orderError"
                 @back="goTo('cart')"
                 @submit="emit('checkout', $event)"
               />

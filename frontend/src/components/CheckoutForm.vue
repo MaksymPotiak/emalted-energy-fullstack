@@ -5,8 +5,10 @@ import SegmentedControl from './SegmentedControl.vue'
 import { formatPrice } from '@/utils/format'
 import { formatPhone, isValidPhone } from '@/utils/phone'
 
-defineProps({
+const props = defineProps({
   total: { type: Number, required: true },
+  pending: { type: Boolean, default: false },
+  error: { type: String, default: '' },
 })
 
 const emit = defineEmits(['back', 'submit'])
@@ -56,6 +58,7 @@ const fieldsRoot = ref(null)
 
 function submit() {
   submitted.value = true
+  if (props.pending) return
   if (!isValid.value) {
     fieldsRoot.value.querySelector('[aria-invalid="true"]')?.focus()
     return
@@ -172,10 +175,11 @@ function submit() {
         <span class="label">До сплати</span>
         <p class="checkout__total num">{{ formatPrice(total) }}</p>
       </div>
-      <button class="btn btn--primary" type="submit">
-        Підтвердити
+      <button class="btn btn--primary" type="submit" :disabled="pending" :aria-busy="pending">
+        {{ pending ? 'Надсилаємо' : 'Підтвердити' }}
         <AppIcon name="arrowRight" :size="18" />
       </button>
+      <p v-if="error" class="checkout__error" role="alert">{{ error }}</p>
     </div>
   </form>
 </template>
@@ -295,6 +299,16 @@ function submit() {
   padding: 16px 28px 28px;
   background: var(--bg);
   border-top: 1px solid var(--line);
+}
+
+.checkout__submit {
+  flex-wrap: wrap;
+}
+
+.checkout__error {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--danger);
 }
 
 .checkout__total {

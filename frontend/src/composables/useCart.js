@@ -3,11 +3,6 @@ import { computed, ref, watch } from 'vue'
 export const STORAGE_KEY = 'emalted.cart'
 export const MAX_QTY = 99
 
-export const PROMO_CODES = {
-  EMALTED10: { kind: 'percent', value: 10 },
-  START500: { kind: 'fixed', value: 500, minSubtotal: 5000 },
-}
-
 function readStorage(storage) {
   try {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]')
@@ -22,7 +17,9 @@ function readStorage(storage) {
 
 export function useCart(products, storage = window.localStorage) {
   const items = ref(readStorage(storage))
-  const promoCode = ref('')
+  // Promo rules come from the API: { code, kind, value, minSubtotal }.
+  const promo = ref(null)
+  const promoCode = computed(() => promo.value?.code ?? '')
 
   watch(items, (value) => storage.setItem(STORAGE_KEY, JSON.stringify(value)), { deep: true })
 
@@ -40,12 +37,12 @@ export function useCart(products, storage = window.localStorage) {
   const count = computed(() => lines.value.reduce((n, line) => n + line.qty, 0))
   const subtotal = computed(() => lines.value.reduce((n, line) => n + line.sum, 0))
 
-  const promo = computed(() => PROMO_CODES[promoCode.value] ?? null)
-
+  // Same rule as PromoRepository::discount() on the server, which has the final say.
   const discount = computed(() => {
-    if (!promo.value) return 0
-    if (promo.value.kind === 'percent') return Math.round((subtotal.value * promo.value.value) / 100)
-    return subtotal.value >= promo.value.minSubtotal ? promo.value.value : 0
+    const rule = promo.value
+    if (!rule || subtotal.value < rule.minSubtotal) return 0
+    if (rule.kind === 'percent') return Math.round((subtotal.value * rule.value) / 100)
+    return Math.min(rule.value, subtotal.value)
   })
 
   const total = computed(() => subtotal.value - discount.value)
@@ -71,17 +68,11 @@ export function useCart(products, storage = window.localStorage) {
 
   function clear() {
     items.value = []
-    promoCode.value = ''
+    promo.value = null
   }
 
-  function applyPromo(raw) {
-    const code = raw.trim().toUpperCase()
-    if (!PROMO_CODES[code]) return 'invalid'
-    promoCode.value = code
-    return 'applied'
-  }
-
-  const removePromo = () => (promoCode.value = '')
+  const applyPromo = (rule) => (promo.value = rule)
+  const removePromo = () => (promo.value = null)
 
   return {
     lines,

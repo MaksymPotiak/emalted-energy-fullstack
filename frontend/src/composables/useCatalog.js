@@ -1,5 +1,5 @@
 import { ref, shallowRef } from 'vue'
-import { assetUrl } from '@/utils/format'
+import { api } from '@/api'
 
 export function useCatalog() {
   const products = shallowRef([])
@@ -10,9 +10,7 @@ export function useCatalog() {
   async function load() {
     status.value = 'loading'
     try {
-      const response = await fetch(assetUrl('products.json'))
-      if (!response.ok) throw new Error(`HTTP ${response.status}`)
-      const data = await response.json()
+      const data = await api.catalog()
       products.value = data.products
       categories.value = data.categories
       tags.value = data.tags

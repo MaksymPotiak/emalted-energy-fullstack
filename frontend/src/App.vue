@@ -13,6 +13,8 @@ import ProductCard from './components/ProductCard.vue'
 import ProductSheet from './components/ProductSheet.vue'
 import SearchField from './components/SearchField.vue'
 import SegmentedControl from './components/SegmentedControl.vue'
+import { api } from './api'
+import { formatPhone } from './utils/phone'
 import { useCatalog } from './composables/useCatalog'
 import { ALL, useCatalogFilters } from './composables/useCatalogFilters'
 import { MAX_QTY, useCart } from './composables/useCart'
@@ -106,6 +108,7 @@ function openCart() {
   const rect = header.value?.cartButton?.getBoundingClientRect()
   cartOrigin.value = rect ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 } : null
   promoError.value = ''
+  orderError.value = ''
   cartOpen.value = true
 }
 
@@ -114,29 +117,50 @@ function closeCart() {
   order.value = null
 }
 
-function applyPromo(code) {
-  promoError.value = cart.applyPromo(code) === 'invalid' ? 'Код не знайдено' : ''
+const promoPending = ref(false)
+
+async function applyPromo(code) {
+  promoPending.value = true
+  promoError.value = ''
+  try {
+    cart.applyPromo(await api.promo(code))
+  } catch (error) {
+    promoError.value = error.status === 404 ? 'Код не знайдено' : error.message
+  } finally {
+    promoPending.value = false
+  }
 }
 
 const promoHint = computed(() => {
   const promo = cart.promo.value
   if (!promo) return ''
-  if (promo.kind === 'percent') return `Знижка ${promo.value} % на все замовлення`
-  return cart.discount.value
-    ? `Знижка ${formatPrice(promo.value)}`
-    : `Знижка ${formatPrice(promo.value)} діє від ${formatPrice(promo.minSubtotal)}`
+  const amount = promo.kind === 'percent' ? `${promo.value} %` : formatPrice(promo.value)
+  if (!cart.discount.value && promo.minSubtotal) {
+    return `Знижка ${amount} діє від ${formatPrice(promo.minSubtotal)}`
+  }
+  return promo.kind === 'percent' ? `Знижка ${amount} на все замовлення` : `Знижка ${amount}`
 })
 
-function checkout(customer) {
-  const stamp = new Date().toISOString().slice(2, 10).replaceAll('-', '')
-  const suffix = String(Math.floor(Math.random() * 9000) + 1000)
-  order.value = {
-    number: `EE-${stamp}-${suffix}`,
-    phone: customer.phone,
-    lines: cart.lines.value,
-    total: cart.total.value,
+const orderPending = ref(false)
+const orderError = ref('')
+
+async function checkout(customer) {
+  orderPending.value = true
+  orderError.value = ''
+  try {
+    const result = await api.createOrder({
+      customer,
+      items: cart.lines.value.map(({ id, qty }) => ({ id, qty })),
+      promo: cart.promoCode.value || null,
+    })
+    order.value = { ...result, phone: formatPhone(result.phone) }
+    cart.clear()
+  } catch (error) {
+    if (error.fields?.promo) cart.removePromo()
+    orderError.value = Object.values(error.fields ?? {})[0] ?? error.message
+  } finally {
+    orderPending.value = false
   }
-  cart.clear()
 }
 
 useScrollLock(computed(() => !introDone.value || cartOpen.value || Boolean(selectedId.value)))
@@ -281,6 +305,9 @@ function freezeLeaving(el) {
     :promo-code="cart.promoCode.value"
     :promo-hint="promoHint"
     :promo-error="promoError"
+    :promo-pending="promoPending"
+    :order-pending="orderPending"
+    :order-error="orderError"
     :order="order"
     :max-qty="MAX_QTY"
     @close="closeCart"

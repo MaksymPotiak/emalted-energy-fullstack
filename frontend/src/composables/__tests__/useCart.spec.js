@@ -60,18 +60,21 @@ describe('useCart', () => {
     expect(useCart(products, storage).count.value).toBe(1)
   })
 
-  it('applies percent and threshold promo codes', () => {
+  it('applies percent and threshold promo rules', () => {
     const cart = useCart(products, storage)
     cart.add('b')
 
-    expect(cart.applyPromo('nope')).toBe('invalid')
-    expect(cart.applyPromo(' emalted10 ')).toBe('applied')
+    cart.applyPromo({ code: 'EMALTED10', kind: 'percent', value: 10, minSubtotal: 0 })
+    expect(cart.promoCode.value).toBe('EMALTED10')
     expect(cart.discount.value).toBe(250)
     expect(cart.total.value).toBe(2250)
 
-    cart.applyPromo('START500')
+    cart.applyPromo({ code: 'START500', kind: 'fixed', value: 500, minSubtotal: 5000 })
     expect(cart.discount.value).toBe(0)
     cart.add('b')
     expect(cart.discount.value).toBe(500)
+
+    cart.removePromo()
+    expect(cart.discount.value).toBe(0)
   })
 })
