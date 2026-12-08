@@ -2,7 +2,7 @@ services:
   app:
     build: .
     ports:
-      - "8080:8080"
+      - "${APP_PORT:-8080}:8080"
     volumes:
       # orders survive container restarts; delete the volume to reset the database
       - catalog-data:/var/www/backend/data

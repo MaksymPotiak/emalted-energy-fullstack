@@ -10,16 +10,24 @@
 | --- | --- | --- |
 | Бекенд | PHP 8.4 без фреймворку, PDO, SQLite | `backend/` |
 | Фронтенд | Vue 3, Vite, Vitest | `frontend/` |
-| Продакшн | Docker (Apache + PHP), Render | `Dockerfile`, `render.yaml` |
+| Збірка в один контейнер | Docker (Apache + PHP) | `Dockerfile`, `compose.yaml` |
 
 ```
 Браузер ── /api/* ──> PHP (backend/public/index.php) ──> SQLite (backend/data/catalog.sqlite)
         └─ решта ──> зібраний фронтенд (frontend/dist)
 ```
 
-## Запуск локально
+## Запуск
 
-Потрібні PHP 8.2+ з розширеннями `pdo_sqlite` і `mbstring` та Node.js 22.18+ або 24.12+.
+**Найшвидше: одним контейнером.** Потрібен лише Docker.
+
+```bash
+docker compose up --build                             # http://localhost:8080
+```
+
+Образ збирає фронтенд, створює й наповнює базу, Apache віддає сайт і API за однією адресою. Замовлення зберігаються в томі `catalog-data` між перезапусками. `docker compose down -v` скидає базу до початкових даних. Якщо порт 8080 зайнятий: `APP_PORT=8090 docker compose up --build`.
+
+**Без Docker.** Потрібні PHP 8.2+ з розширеннями `pdo_sqlite` і `mbstring` та Node.js 22.18+ або 24.12+.
 
 **1. Бекенд**
 
@@ -38,12 +46,6 @@ npm run dev                                           # http://localhost:5173
 ```
 
 Vite пересилає запити `/api` на PHP-сервер (`frontend/vite.config.js`), тому CORS у розробці не потрібен.
-
-**Або одним контейнером:**
-
-```bash
-docker compose up --build                             # http://localhost:8080
-```
 
 ## API
 
@@ -132,10 +134,6 @@ cd frontend && npm run lint
 ```
 
 GitHub Actions на кожен push: лінт і тести бекенду, лінт, тести й збірка фронтенду, потім збірка Docker-образу і перевірка живого контейнера запитами `curl`.
-
-## Деплой
-
-`render.yaml` описує сервіс на Render (безкоштовний тариф): Render збирає `Dockerfile` і публікує сайт разом з API за однією адресою. Безкоштовний сервіс засинає після 15 хвилин без запитів, перше відкриття після паузи триває до хвилини. Файл бази живе в контейнері, тому замовлення скидаються при кожному перезапуску, а каталог відновлюється з `seed.sql`.
 
 ## Скриншоти
 

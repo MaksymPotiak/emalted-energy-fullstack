@@ -1,8 +1,0 @@
-services:
-  - type: web
-    name: emalted-energy
-    runtime: docker
-    plan: free
-    region: frankfurt
-    healthCheckPath: /api/health
-    autoDeploy: true
