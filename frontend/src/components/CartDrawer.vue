@@ -279,7 +279,8 @@ const titles = { cart: 'Кошик', checkout: 'Оформлення', done: 'З
   width: min(480px, 100%);
   background: var(--bg);
   border-left: 1px solid var(--line-strong);
-  overflow: hidden;
+  /* clip, not hidden: a hidden box is still scrollable by focus and the glow would shift it */
+  overflow: clip;
 }
 
 .drawer__panel::before {
