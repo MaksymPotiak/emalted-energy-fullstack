@@ -1,0 +1,7 @@
+.git
+.github
+docs
+**/node_modules
+frontend/dist
+backend/data/*.sqlite*
+*.log

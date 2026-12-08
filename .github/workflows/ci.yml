@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: pdo_sqlite, mbstring
+          coverage: none
+
+      - name: Lint
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Test
+        run: php tests/run.php
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npx eslint .
+      - run: npm test
+      - run: npm run build
+
+  image:
+    needs: [backend, frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: docker build -t emalted-energy .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name app -p 8080:8080 emalted-energy
+          for i in $(seq 1 20); do curl -fs localhost:8080/api/health && break; sleep 1; done
+          curl -fs localhost:8080/ | grep -q '<div id="app">'
+          curl -fs localhost:8080/api/catalog | grep -q '"products"'
+          test "$(curl -s -o /dev/null -w '%{http_code}' localhost:8080/api/products/nope)" = 404
+          curl -fs -X POST localhost:8080/api/orders -H 'Content-Type: application/json' \
+            -d '{"customer":{"name":"Test","phone":"+380671234567","email":"t@example.com","delivery":"pickup"},"items":[{"id":"c210","qty":1}]}' \
+            | grep -q '"number"'
+
+      - if: failure()
+        run: docker logs app
